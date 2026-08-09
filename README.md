@@ -1,44 +1,58 @@
 # Koh Lim Tat — Portfolio
 
-Static portfolio site. Plain HTML, CSS and JavaScript — no framework, no build step,
-no dependencies. Open `index.html` in a browser and it works.
+**Live at [tat1109.github.io](https://tat1109.github.io)**
+
+Backend software engineer working in C# and .NET. This site collects six projects
+from five years of work — payment integrations, legacy modernisation, document
+generation and SQL Server performance — with a write-up of each covering the
+problem, the decisions and how it turned out.
+
+Built with plain HTML, CSS and JavaScript. No framework, no build step, no
+dependencies. Clone it and open `index.html`.
 
 ## Structure
 
 ```
-index.html                          Home: hero, work, experience, skills, approach, contact
-work/document-generation.html       Case study — flagship (includes the SQL performance win)
-work/payment-transaction-history.html
-work/retailer365.html
-work/purchase365.html
-work/mri-customisation.html
-css/style.css                       All styling, light + dark theme
-js/main.js                          Theme toggle, scroll reveal, active nav
-assets/Koh-Lim-Tat-Resume.pdf       Downloadable résumé
+index.html                              Home — about, work, experience, skills, contact
+work/document-generation.html           .NET 6 report service + SQL performance fix
+work/payment-transaction-history.html   Hong Kong FPS transaction history & QR payments
+work/retailer365.html                   .NET 8 daily sales submission portal
+work/purchase365.html                   Internal procurement store, .NET Framework → .NET 6
+work/mri-customisation.html             MRI Property Management screens and reports
+work/power-bi-reporting.html            Power BI reporting over property data
+css/style.css                           Styling, light + dark theme
+js/main.js                              Theme toggle, scroll reveal, active nav
+assets/                                 Downloadable résumé
 ```
 
-## Publishing to GitHub Pages
+## Local development
 
-Create a repository named exactly `tat1109.github.io`, then:
+No tooling required. Open `index.html` directly, or serve the folder if you'd
+rather test over HTTP:
 
 ```bash
-git init
-git add .
-git commit -m "Portfolio site"
-git branch -M main
-git remote add origin https://github.com/tat1109/tat1109.github.io.git
-git push -u origin main
+python -m http.server 8000
 ```
 
-In the repo: **Settings → Pages → Source: Deploy from a branch → main / (root)**.
-Live at `https://tat1109.github.io` within a few minutes.
+## Deployment
+
+Published with GitHub Pages from `main` at the repository root. Pushing to `main`
+redeploys. `.nojekyll` is present so Jekyll doesn't process the files.
 
 ## Updating the résumé
 
-Replace `assets/Koh-Lim-Tat-Resume.pdf`, keeping the same filename so the
-download link keeps working.
+Replace `assets/Koh-Lim-Tat-Resume.pdf`, keeping the filename so the download link
+on the site keeps working.
 
-## Confidentiality
+## A note on the projects
 
-All work described was done for private employers. This site contains no source code,
-no schema, no credentials, and no client or vendor-customer names. Keep it that way.
+Everything described here was built for private employers. There's no source code
+in this repository beyond the site itself, and no client names, schema or
+credentials appear anywhere. Each case study is written at the level of detail I
+can share, and says plainly which parts of a project were mine and which were a
+colleague's.
+
+## Contact
+
+- Email — [tat1109.ltk@gmail.com](mailto:tat1109.ltk@gmail.com)
+- LinkedIn — [koh-lim-tat](https://www.linkedin.com/in/koh-lim-tat/)
