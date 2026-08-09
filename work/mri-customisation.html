@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MRI Property Management Customisation — Koh Lim Tat</title>
+<meta name="description" content="Custom web screens and 10+ operational reports built on top of MRI Property Management, extending commercial software without forking it.">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9881;</text></svg>">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="../index.html">Koh Lim Tat<span>.</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#contact" class="nav-cta">Contact</a>
+      <button class="theme-btn" type="button" aria-label="Switch to dark theme">
+        <svg class="sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="cs-head">
+  <div class="wrap">
+    <a class="back" href="../index.html#work">All work</a>
+    <h1>MRI Property Management Customisation</h1>
+    <p class="lede">
+      Custom web screens and more than ten operational reports built on top of a commercial
+      property management platform, using the extension points the vendor supports so the
+      client can still take an upgrade later.
+    </p>
+    <dl class="cs-meta">
+      <div><dt>Role</dt><dd>Developer</dd></div>
+      <div><dt>Period</dt><dd>2022 &ndash; 2025</dd></div>
+      <div><dt>Platform</dt><dd>MRI Property Management</dd></div>
+      <div><dt>Scope</dt><dd>Web screens + 10&plus; reports</dd></div>
+    </dl>
+  </div>
+</div>
+
+<div class="wrap">
+<article class="cs-body">
+
+<h2>Context</h2>
+<p>
+  <strong>MRI Property Management</strong> is commercial software covering leasing, tenancy
+  and property accounting. It covers a lot, but like most software of its kind it stops
+  just short of what any particular client needs. Property managers wanted screens built
+  around the way they actually work, and finance wanted reports the standard set
+  didn&rsquo;t produce.
+</p>
+
+<h2>What I built</h2>
+
+<h3>Custom web screens</h3>
+<p>
+  MRI lets you add your own pages rather than only using the ones it ships with. The work
+  went like this: take the requirement, create a new screen, then lay it out with the
+  controls the platform provides — text boxes for the fields being captured, tables for
+  the records being listed, and so on — and bind them to the right data.
+</p>
+<p>
+  It&rsquo;s less about writing a lot of code and more about understanding the requirement
+  properly and knowing the platform well enough to express it. Get the data binding wrong
+  and the screen looks fine while showing the wrong thing, which is the failure mode worth
+  worrying about.
+</p>
+
+<h3>More than ten reports</h3>
+<p>
+  Reports over lease, tenancy and financial data, used day to day. Report definitions on
+  this platform can call SQL functions directly, which makes them capable but also means a
+  report is real software with real performance behaviour. That turned out to matter a lot
+  later on.
+</p>
+
+<h2>Working inside someone else&rsquo;s platform</h2>
+<p>
+  With vendor software there&rsquo;s one rule that matters more than the rest: whatever you
+  build has to survive the vendor&rsquo;s next release. Change the platform&rsquo;s own
+  objects and you&rsquo;ve created a permanent upgrade problem. Every patch turns into a
+  merge, and eventually the client gets stuck on an old version because upgrading costs
+  too much.
+</p>
+<p>
+  So you extend through what&rsquo;s supported: adding your own screens, defining your own
+  reports, reading from the data layer. Editing a core object is convenient once and
+  expensive forever.
+</p>
+
+<h2>Where this led</h2>
+<p>
+  This report work is where the
+  <a href="document-generation.html">Document Generation Service</a> came from. When the
+  business decided to move reporting off the platform&rsquo;s built-in engine, these were
+  the reports we were migrating. Knowing how they'd been put together is what let me
+  reproduce their output exactly, and later work out why one of them had got ten times
+  slower.
+</p>
+
+<div class="callout">
+  <span class="callout-label">Why I&rsquo;ve included it</span>
+  <p>
+    Customising a platform is a different skill from starting something new. You have to
+    read somebody else&rsquo;s data model correctly, respect boundaries you didn&rsquo;t
+    choose, and still solve the user&rsquo;s problem. A lot of enterprise work looks more
+    like this than like an empty repository.
+  </p>
+</div>
+
+<h2>Results</h2>
+<ul class="results">
+  <li><b>10&plus; reports</b><span>In daily use across property operations and finance</span></li>
+  <li><b>Custom screens</b><span>Built around how the team works, on top of the standard platform</span></li>
+  <li><b>Upgrade-safe</b><span>Built through supported extension points rather than core changes</span></li>
+  <li><b>Groundwork</b><span>The domain knowledge that made the later reporting migration possible</span></li>
+</ul>
+
+<p class="note">
+  Client and property names are withheld, and no source code, report definitions or schema
+  are reproduced here. I no longer have access to this system, so this write-up is from
+  memory and stays at the level I can vouch for.
+</p>
+
+</article>
+</div>
+
+<div class="wrap">
+  <nav class="cs-nav">
+    <a class="btn" href="purchase365.html">&larr; Purchase365</a>
+    <a class="btn btn-primary" href="power-bi-reporting.html">Next: Power BI Reporting &rarr;</a>
+  </nav>
+</div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>&copy; <span data-year>2026</span> Koh Lim Tat</span>
+    <span><a href="mailto:tat1109.ltk@gmail.com">tat1109.ltk@gmail.com</a></span>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

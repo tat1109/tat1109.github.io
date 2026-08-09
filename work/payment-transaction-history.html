@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FPS Transaction History &amp; QR Payments — Koh Lim Tat</title>
+<meta name="description" content="Building the transaction-history side of a Hong Kong FPS payment integration, the QR request and history screens, and re-pointing the whole thing at a different payment provider when the client switched.">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9881;</text></svg>">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="../index.html">Koh Lim Tat<span>.</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#contact" class="nav-cta">Contact</a>
+      <button class="theme-btn" type="button" aria-label="Switch to dark theme">
+        <svg class="sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="cs-head">
+  <div class="wrap">
+    <a class="back" href="../index.html#work">All work</a>
+    <h1>FPS Transaction History &amp; QR Payments</h1>
+    <p class="lede">
+      I built the transaction history side of a Hong Kong Faster Payment System
+      integration, along with the two screens users work with. Later the client changed
+      settlement provider, and both sides had to be reworked to suit a very different one.
+    </p>
+    <dl class="cs-meta">
+      <div><dt>Role</dt><dd>Developer &mdash; transaction side</dd></div>
+      <div><dt>Period</dt><dd>2024 &ndash; 2025</dd></div>
+      <div><dt>Stack</dt><dd>.NET 6, SQL Server, Microsoft Graph</dd></div>
+      <div><dt>Domain</dt><dd>FPS &amp; QR payments, Hong Kong</dd></div>
+    </dl>
+  </div>
+</div>
+
+<div class="wrap">
+<article class="cs-body">
+
+<div class="callout">
+  <span class="callout-label">Scope</span>
+  <p>
+    This was split between two people. <strong>My manager built the payment API
+    integration</strong> with the FPS provider. <strong>I built the transaction side</strong>:
+    history retrieval, reconciliation, and the two screens users work with. Later I worked
+    on both the payment and transaction sides through the provider change. I wasn&rsquo;t
+    the lead on this project.
+  </p>
+</div>
+
+<h2>Context</h2>
+<p>
+  Hong Kong&rsquo;s <strong>Faster Payment System</strong> lets someone scan a QR code and
+  pay instantly. That&rsquo;s useful for a property business collecting from a lot of
+  tenants, but only if the money arriving can be matched back to the right tenant and the
+  right transaction. If you can&rsquo;t reconcile it, an instant payment is just an
+  unexplained deposit.
+</p>
+
+<h2>What I built</h2>
+
+<h3>Transaction history retrieval</h3>
+<p>
+  A .NET 6 <code>BackgroundService</code>, deployed as a Windows Service, that runs on a
+  configurable schedule and pulls transaction history from the payment provider for the
+  period, reconciling it against the property management and accounting databases. Calls
+  are authenticated with an <strong>HMAC-SHA512 signature</strong> over the request
+  parameters and a Unix millisecond timestamp, exchanged for a short-lived access token.
+</p>
+<p>
+  Retry count and interval are config values rather than constants, so if the provider has
+  problems the settings can be adjusted without waiting for a redeploy.
+</p>
+
+<h3>Two user-facing screens</h3>
+<ul>
+  <li><strong>QR code request</strong> — lets a user raise a request to the payment provider to generate a payment QR code for a transaction.</li>
+  <li><strong>Transaction history</strong> — lets a user look up and download the transaction history returned from the provider, so finance can check settlement themselves instead of raising a ticket.</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 720 240" role="img" aria-label="Architecture: two user screens for QR request and transaction history sit in the property application; a provider abstraction layer selected by configuration talks either to an e-wallet gateway API or a bank host-to-host file feed; a scheduled worker reconciles against the property and accounting databases.">
+  <rect class="diag-box" x="6" y="18" width="126" height="52" rx="8"/>
+  <text class="diag-label" x="69" y="40" text-anchor="middle">QR request screen</text>
+  <text class="diag-sub" x="69" y="57" text-anchor="middle">raise to provider</text>
+
+  <rect class="diag-box" x="6" y="90" width="126" height="52" rx="8"/>
+  <text class="diag-label" x="69" y="112" text-anchor="middle">History screen</text>
+  <text class="diag-sub" x="69" y="129" text-anchor="middle">view + download</text>
+
+  <rect class="diag-box" x="6" y="166" width="126" height="52" rx="8"/>
+  <text class="diag-label" x="69" y="188" text-anchor="middle">Scheduled worker</text>
+  <text class="diag-sub" x="69" y="205" text-anchor="middle">.NET 6 service</text>
+
+  <rect class="diag-box-accent" x="192" y="76" width="150" height="84" rx="8"/>
+  <text class="diag-label" x="267" y="102" text-anchor="middle">Provider layer</text>
+  <text class="diag-sub" x="267" y="120" text-anchor="middle">selected by config</text>
+  <text class="diag-sub" x="267" y="136" text-anchor="middle">HMAC-SHA512 auth</text>
+  <text class="diag-sub" x="267" y="152" text-anchor="middle">retry &middot; archive</text>
+
+  <rect class="diag-box" x="404" y="34" width="146" height="56" rx="8"/>
+  <text class="diag-label" x="477" y="56" text-anchor="middle">Provider A</text>
+  <text class="diag-sub" x="477" y="73" text-anchor="middle">e-wallet REST API</text>
+
+  <rect class="diag-box" x="404" y="146" width="146" height="56" rx="8"/>
+  <text class="diag-label" x="477" y="168" text-anchor="middle">Provider B</text>
+  <text class="diag-sub" x="477" y="185" text-anchor="middle">bank host-to-host files</text>
+
+  <rect class="diag-box" x="606" y="76" width="108" height="84" rx="8"/>
+  <text class="diag-label" x="660" y="104" text-anchor="middle">Reconcile</text>
+  <text class="diag-sub" x="660" y="122" text-anchor="middle">property DB</text>
+  <text class="diag-sub" x="660" y="138" text-anchor="middle">accounting DB</text>
+
+  <path class="diag-line" d="M132 44 H162 V104 H186"/><path class="diag-arrow" d="M192 104 l-7 -4 v8 z"/>
+  <path class="diag-line" d="M132 116 H186"/><path class="diag-arrow" d="M192 116 l-7 -4 v8 z"/>
+  <path class="diag-line" d="M132 192 H162 V132 H186"/><path class="diag-arrow" d="M192 132 l-7 -4 v8 z"/>
+  <path class="diag-line" d="M342 100 H374 V62 H398"/><path class="diag-arrow" d="M404 62 l-7 -4 v8 z"/>
+  <path class="diag-line" d="M342 136 H374 V174 H398"/><path class="diag-arrow" d="M404 174 l-7 -4 v8 z"/>
+  <path class="diag-line" d="M550 62 H578 V110 H600"/><path class="diag-arrow" d="M606 110 l-7 -4 v8 z"/>
+  <path class="diag-line" d="M550 174 H578 V126 H600"/><path class="diag-arrow" d="M606 126 l-7 -4 v8 z"/>
+</svg>
+<figcaption>The provider layer is where the work went. Replacing what sits to the right of it was the whole second phase.</figcaption>
+</figure>
+
+<h2>The provider change</h2>
+<p>
+  Partway through, the client decided to stop using the original FPS provider and settle
+  through <strong>a major international bank</strong> instead. That was a business
+  decision, and the code had to accommodate it.
+</p>
+<p>
+  The two providers work nothing alike. One is a REST API you call and get an answer from.
+  The other drops settlement data as <strong>host-to-host files on a network share</strong>,
+  so a different transport, a different format, different ways of failing, and a different
+  idea of when the data is even available. I reworked both the payment and transaction
+  functions, and their screens in AIMS, to handle the new one.
+</p>
+
+<div class="callout">
+  <span class="callout-label">What that changed in the code</span>
+  <p>
+    The provider became a <strong>config value</strong> instead of an assumption spread
+    through the codebase. Once the system reads its settlement source at startup, rather
+    than having it implied by every method that touches a payment, changing provider stops
+    being a rewrite.
+  </p>
+</div>
+
+<h3>Why files only get archived on success</h3>
+<p>
+  With the file-based provider, settlement files only move from the processing folder to
+  the archive folder once they&rsquo;ve been handled properly. If the service crashes
+  mid-run the file stays put and gets picked up next cycle, and a file that&rsquo;s already
+  been processed can&rsquo;t be counted twice. With payments that matters more than speed.
+  Counting money twice is the kind of mistake nobody forgets.
+</p>
+
+<h2>Results</h2>
+<ul class="results">
+  <li><b>Self-service</b><span>Users can raise QR requests and pull settlement history without opening a ticket</span></li>
+  <li><b>Provider swapped</b><span>Settlement source moved from an API gateway to bank files through config, not a rewrite</span></li>
+  <li><b>Safe reruns</b><span>Archiving only on success means an interrupted cycle recovers without double-counting</span></li>
+  <li><b>Failures visible</b><span>Anything that doesn&rsquo;t match gets reported each cycle instead of quietly skipped</span></li>
+</ul>
+
+<h2>What I took from it</h2>
+<p>
+  The first version was written against one provider because there was only one. The
+  change taught me not to treat that as permanent. Now I&rsquo;d keep the settlement source
+  behind a boundary from the start, even when there&rsquo;s only one of them, because
+  who&rsquo;s on the other end isn&rsquo;t really my decision.
+</p>
+
+<p class="note">
+  Bank, gateway and client names are withheld. No source code, credentials, endpoints or
+  schema are reproduced here.
+</p>
+
+</article>
+</div>
+
+<div class="wrap">
+  <nav class="cs-nav">
+    <a class="btn" href="document-generation.html">&larr; Document Generation Service</a>
+    <a class="btn btn-primary" href="retailer365.html">Next: Retailer365 &rarr;</a>
+  </nav>
+</div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>&copy; <span data-year>2026</span> Koh Lim Tat</span>
+    <span><a href="mailto:tat1109.ltk@gmail.com">tat1109.ltk@gmail.com</a></span>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
