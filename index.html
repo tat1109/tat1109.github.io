@@ -130,20 +130,39 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="kicker">Selected work</span>
-      <h2>Six projects, and what was actually mine in each</h2>
+      <h2>Seven projects, and what was actually mine in each</h2>
       <p>
         Some of these I built. Some were existing systems I helped modernise. Some were
         team efforts where I owned one part. Each write-up says which, and says when
         something was somebody else&rsquo;s work.
       </p>
       <p>
-        All of this was done for private employers, so there&rsquo;s no public code to link
-        to and I&rsquo;ve left client names out. What I can describe is the problem, what I
-        decided, and how it turned out.
+        The first one is a personal project and the code is public. The rest were done for
+        private employers, so there&rsquo;s nothing to link to and I&rsquo;ve left client
+        names out. What I can describe is the problem, what I decided, and how it turned
+        out.
       </p>
     </div>
 
     <div class="cards">
+
+      <a class="card reveal" href="work/invoice-ocr.html">
+        <span class="card-flag">Public code</span>
+        <h3>InvoiceOcr — Dependency-Free Invoice Reader</h3>
+        <p>
+          A C# library that reads invoices straight out of PDF, Excel and CSV, with a
+          from-scratch OCR fallback for scans. No NuGet packages at all &mdash; the PDF
+          parser and the <code>.xlsx</code> reader are written against the base class
+          library.
+        </p>
+        <div class="metric">120 PDFs read with every subtotal + tax = total check passing</div>
+        <div class="tags">
+          <span class="tag">C#</span><span class="tag">.NET 10</span>
+          <span class="tag">PDF parsing</span><span class="tag">OpenXML</span>
+          <span class="tag">OCR</span><span class="tag">Zero dependencies</span>
+        </div>
+        <span class="card-more">Read more</span>
+      </a>
 
       <a class="card reveal" href="work/document-generation.html">
         <span class="card-flag">Favourite</span>
