@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MRI Property Management Customisation — Koh Lim Tat</title>
-<meta name="description" content="Custom web screens and 10+ operational reports built on top of MRI Property Management, extending commercial software without forking it.">
+<title>MRI Property Management Customisation | Koh Lim Tat</title>
+<meta name="description" content="Custom web screens and more than ten reports built on MRI Property Management through supported extension points.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Koh Lim Tat">
-<meta property="og:title" content="MRI Property Management Customisation — Koh Lim Tat">
-<meta property="og:description" content="Custom web screens and 10+ operational reports built on top of MRI Property Management, extending commercial software without forking it.">
+<meta property="og:title" content="MRI Property Management Customisation | Koh Lim Tat">
+<meta property="og:description" content="Custom web screens and more than ten reports built on MRI Property Management through supported extension points.">
 <meta property="og:url" content="https://tat1109.github.io/work/mri-customisation.html">
 <meta property="og:image" content="https://tat1109.github.io/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -43,9 +43,8 @@
     <a class="back" href="../index.html#work">All work</a>
     <h1>MRI Property Management Customisation</h1>
     <p class="lede">
-      Custom web screens and more than ten operational reports built on top of a commercial
-      property management platform, using the extension points the vendor supports so the
-      client can still take an upgrade later.
+      Custom web screens and more than ten operational reports built on MRI Property Management,
+      using the extension points the vendor supports so the client can still upgrade.
     </p>
     <dl class="cs-meta">
       <div><dt>Role</dt><dd>Developer</dd></div>
@@ -59,85 +58,52 @@
 <div class="wrap">
 <article class="cs-body">
 
-<h2>Context</h2>
+<h2>Background</h2>
 <p>
-  <strong>MRI Property Management</strong> is commercial software covering leasing, tenancy
-  and property accounting. It covers a lot, but like most software of its kind it stops
-  just short of what any particular client needs. Property managers wanted screens built
-  around the way they actually work, and finance wanted reports the standard set
-  didn&rsquo;t produce.
+  MRI Property Management covers leasing, tenancy and property accounting. Property managers
+  wanted screens that matched how they work, and finance needed reports the standard set
+  didn&rsquo;t include.
 </p>
 
 <h2>What I built</h2>
-
 <h3>Custom web screens</h3>
 <p>
-  MRI lets you add your own pages rather than only using the ones it ships with. The work
-  went like this: take the requirement, create a new screen, then lay it out with the
-  controls the platform provides — text boxes for the fields being captured, tables for
-  the records being listed, and so on — and bind them to the right data.
-</p>
-<p>
-  It&rsquo;s less about writing a lot of code and more about understanding the requirement
-  properly and knowing the platform well enough to express it. Get the data binding wrong
-  and the screen looks fine while showing the wrong thing, which is the failure mode worth
-  worrying about.
+  MRI lets you add your own pages. For each requirement I created a screen, laid it out with the
+  platform&rsquo;s controls (text boxes for captured fields, tables for record lists and so on), and
+  bound them to the right data. Most of the effort was in understanding the requirement and getting
+  the data binding right, since a wrongly bound screen still looks fine.
 </p>
 
-<h3>More than ten reports</h3>
+<h3>Reports</h3>
 <p>
-  Reports over lease, tenancy and financial data, used day to day. Report definitions on
-  this platform can call SQL functions directly, which makes them capable but also means a
-  report is real software with real performance behaviour. That turned out to matter a lot
-  later on.
+  More than ten reports over lease, tenancy and financial data, used daily. Report definitions on
+  this platform can call SQL functions directly, so their performance needs the same attention as
+  any other SQL.
 </p>
 
-<h2>Working inside someone else&rsquo;s platform</h2>
+<h2>Working within the platform</h2>
 <p>
-  With vendor software there&rsquo;s one rule that matters more than the rest: whatever you
-  build has to survive the vendor&rsquo;s next release. Change the platform&rsquo;s own
-  objects and you&rsquo;ve created a permanent upgrade problem. Every patch turns into a
-  merge, and eventually the client gets stuck on an old version because upgrading costs
-  too much.
-</p>
-<p>
-  So you extend through what&rsquo;s supported: adding your own screens, defining your own
-  reports, reading from the data layer. Editing a core object is convenient once and
-  expensive forever.
+  Changing the platform&rsquo;s own objects makes every vendor upgrade a merge, and can leave the
+  client stuck on an old version. I kept to supported extension points: new screens, new report
+  definitions, and reading from the data layer.
 </p>
 
-<h2>Where this led</h2>
+<h2>Related work</h2>
 <p>
-  This report work is where the
-  <a href="document-generation.html">Document Generation Service</a> came from. When the
-  business decided to move reporting off the platform&rsquo;s built-in engine, these were
-  the reports we were migrating. Knowing how they'd been put together is what let me
-  reproduce their output exactly, and later work out why one of them had got ten times
-  slower.
+  These are the reports we later moved to the
+  <a href="document-generation.html">document generation service</a>. Knowing how they were built
+  is what let me reproduce their output exactly and later find why one of them had slowed down.
 </p>
-
-<div class="callout">
-  <span class="callout-label">Why I&rsquo;ve included it</span>
-  <p>
-    Customising a platform is a different skill from starting something new. You have to
-    read somebody else&rsquo;s data model correctly, respect boundaries you didn&rsquo;t
-    choose, and still solve the user&rsquo;s problem. A lot of enterprise work looks more
-    like this than like an empty repository.
-  </p>
-</div>
 
 <h2>Results</h2>
 <ul class="results">
-  <li><b>10&plus; reports</b><span>In daily use across property operations and finance</span></li>
-  <li><b>Custom screens</b><span>Built around how the team works, on top of the standard platform</span></li>
-  <li><b>Upgrade-safe</b><span>Built through supported extension points rather than core changes</span></li>
-  <li><b>Groundwork</b><span>The domain knowledge that made the later reporting migration possible</span></li>
+  <li><b>10+ reports</b><span>In daily use across property operations and finance</span></li>
+  <li><b>Custom screens</b><span>Built around how the team works</span></li>
+  <li><b>Upgrade-safe</b><span>Built through supported extension points, no core changes</span></li>
 </ul>
-
 <p class="note">
-  Client and property names are withheld, and no source code, report definitions or schema
-  are reproduced here. I no longer have access to this system, so this write-up is from
-  memory and stays at the level I can vouch for.
+  Client and property names are withheld. No source code, report definitions or schema are shown.
+  I no longer have access to this system, so this is written from memory.
 </p>
 
 </article>

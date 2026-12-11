@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Purchase365 — Internal Procurement Store — Koh Lim Tat</title>
-<meta name="description" content="Modernising an internal e-commerce and purchase-approval system onto .NET 6 — storefront, shopping cart, multi-level approval workflow — then owning it in production for 2.5 years.">
+<title>Purchase365 | Koh Lim Tat</title>
+<meta name="description" content="Moving an internal procurement store with multi-level approvals from .NET Framework to .NET 6, and supporting it in production for two and a half years.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Koh Lim Tat">
-<meta property="og:title" content="Purchase365 — Internal Procurement Store — Koh Lim Tat">
-<meta property="og:description" content="Modernising an internal e-commerce and purchase-approval system onto .NET 6 — storefront, shopping cart, multi-level approval workflow — then owning it in production for 2.5 years.">
+<meta property="og:title" content="Purchase365 | Internal Procurement Store | Koh Lim Tat">
+<meta property="og:description" content="Moving an internal procurement store with multi-level approvals from .NET Framework to .NET 6, and supporting it in production for two and a half years.">
 <meta property="og:url" content="https://tat1109.github.io/work/purchase365.html">
 <meta property="og:image" content="https://tat1109.github.io/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -41,16 +41,15 @@
 <div class="cs-head">
   <div class="wrap">
     <a class="back" href="../index.html#work">All work</a>
-    <h1>Purchase365 — Internal Procurement Store</h1>
+    <h1>Purchase365: internal procurement store</h1>
     <p class="lede">
-      An internal shopping site where staff order the supplies they need for work: gloves,
-      protective clothing, consumables, in large quantities, all going through an approval
-      chain. I rebuilt it on .NET 6 and then looked after it in production for two and a
-      half years.
+      An internal ordering site where staff request work supplies such as gloves, protective
+      clothing and consumables, with every order going through approval. I moved it to .NET 6 and
+      supported it in production for two and a half years.
     </p>
     <dl class="cs-meta">
       <div><dt>Role</dt><dd>Lead developer on the modernisation</dd></div>
-      <div><dt>Period</dt><dd>Jan 2023 &ndash; Sep 2025</dd></div>
+      <div><dt>Period</dt><dd>Jan 2023 to Sep 2025</dd></div>
       <div><dt>Stack</dt><dd>.NET 6, SQL Server, Dataverse, EF Core</dd></div>
       <div><dt>Ownership</dt><dd>56 of 64 commits</dd></div>
     </dl>
@@ -60,54 +59,41 @@
 <div class="wrap">
 <article class="cs-body">
 
-<div class="callout">
-  <span class="callout-label">Scope</span>
-  <p>
-    I didn&rsquo;t create this product. Purchase365 already existed and was in use. My work
-    was the <strong>modernisation</strong>, rebuilding it on a current .NET stack, and then
-    the feature work and production support that followed.
-  </p>
-</div>
+<h2>My part</h2>
+<p>
+  Purchase365 already existed and was in use. I moved it to a current .NET stack, then did the
+  feature work and production support that followed. 56 of the 64 commits in that period are mine.
+</p>
 
 <h2>What the system does</h2>
 <p>
-  It works like an internal version of an online shop, limited to a company catalogue.
-  Staff across different sites browse products, add them to a cart and check out. Instead
-  of paying, the order becomes a <strong>purchase request</strong> that goes through
-  approval before procurement acts on it. The volumes are large, because this is how the
-  whole workforce gets its day-to-day supplies.
-</p>
-<p>
-  The interesting part is the combination: a shopping experience people expect from
-  consumer sites at the front, and company approval and procurement rules behind it.
+  Staff at different sites browse a company catalogue, add items to a cart and check out. Instead
+  of paying, each order becomes a purchase request that goes through approval before procurement
+  acts on it. Order volumes are high because this is how staff get their day-to-day supplies.
 </p>
 
 <h2>What I worked on</h2>
-
-<h3>The storefront</h3>
+<h3>Storefront</h3>
 <ul>
-  <li>Product browsing and detail pages, with filtering and paged listings.</li>
-  <li>The shopping cart, including all the fiddly state problems carts have: items ending up against the wrong site, address book selection, quantity handling.</li>
-  <li>Order history with delivery status, so whoever raised the request can see where it actually is.</li>
-  <li>Address book and multi-site handling. Staff order against the site they work at, and requests need to stay scoped to it.</li>
-  <li>Responsive layout, since plenty of the users aren&rsquo;t sitting at a desk.</li>
+  <li>Product listing and detail pages with filtering and paging.</li>
+  <li>The cart, including fixes for items attached to the wrong site, address book selection and quantity handling.</li>
+  <li>Order history with delivery status.</li>
+  <li>Address book and multi-site handling, so requests stay scoped to the site the person works at.</li>
+  <li>Responsive layout for users who aren&rsquo;t at a desk.</li>
 </ul>
 
-<h3>The approval workflow</h3>
+<h3>Approval workflow</h3>
 <p>
-  This is where the real risk sits. A request passes through pre-approvers and approvers,
-  and the rules about who can see and act on what are strict. A request has to reach the
-  right approvers for the right site and nobody else. A good chunk of my work here was
-  fixing approval visibility and role validation, and adding enough logging to answer
-  &ldquo;why did this request end up there?&rdquo; afterwards.
+  Requests go through pre-approvers and approvers, and each request must reach only the right
+  approvers for its site. Much of my work here was fixing approval visibility and role validation,
+  and adding logging so we could tell afterwards why a request was routed where it was.
 </p>
 
 <h3>Notifications</h3>
 <p>
-  Email is what keeps the workflow moving: approval requests, approval outcomes with the
-  current status attached, and confirmation links after checkout. One bug I found in 2025
-  was the attached document showing the status from <em>before</em> the approval rather
-  than after it.
+  Emails for approval requests, approval outcomes with the current status attached, and
+  confirmation links after checkout. In 2025 I fixed a bug where the attached document showed the
+  status from before the approval instead of after it.
 </p>
 
 <figure>
@@ -152,56 +138,39 @@
   <path class="diag-line" d="M220 156 V172"/><path class="diag-arrow" d="M220 176 l-4 -6 h8 z"/>
   <path class="diag-line" d="M390 156 V172"/><path class="diag-arrow" d="M390 176 l-4 -6 h8 z"/>
 </svg>
-<figcaption>Consumer-style ordering in front, enterprise approval rules behind.</figcaption>
+<figcaption>Shop-style ordering at the front, company approval rules behind it.</figcaption>
 </figure>
 
 <h2>Moving from .NET Framework to .NET 6</h2>
-<p>
-  The system ran on .NET Framework, and moving it to <strong>.NET 6</strong> was more than
-  changing the target:
-</p>
 <ul>
-  <li><strong>Configuration</strong> moved from <code>ConfigurationManager</code> to the <code>Microsoft.Extensions.Configuration</code> model.</li>
-  <li><strong>Dependencies</strong> had to be replaced. Several Framework-era packages either had no .NET 6 version or had changed their API, including the Dataverse client and the Excel library.</li>
-  <li><strong>Authentication</strong> moved to <code>Azure.Identity</code> for getting tokens.</li>
-  <li><strong>Structure</strong> got refactored along the way rather than ported line for line. A migration is the one time restructuring is cheap, since you&rsquo;re touching every file anyway.</li>
+  <li>Configuration moved from <code>ConfigurationManager</code> to <code>Microsoft.Extensions.Configuration</code>.</li>
+  <li>Several packages had no .NET 6 version or had changed their API, including the Dataverse client and the Excel library, so they were replaced.</li>
+  <li>Token acquisition moved to <code>Azure.Identity</code>.</li>
+  <li>I restructured parts of the code during the move instead of porting it line by line.</li>
 </ul>
-
-<div class="callout">
-  <span class="callout-label">Being straight about this</span>
-  <p>
-    I don&rsquo;t have reliable before-and-after numbers for the migration, so I&rsquo;m
-    not going to quote a performance figure. What we definitely got was a supported
-    runtime, current dependencies, and a codebase you could actually add modern .NET
-    libraries to.
-  </p>
-</div>
-
-<h2>What two and a half years of owning it taught me</h2>
 <p>
-  Most of the commit history after the rebuild isn&rsquo;t new features. It&rsquo;s expiring
-  SMTP certificates, approval cases nobody had thought about, a validation rule that turned
-  out to be wrong in practice, and logging added because I couldn&rsquo;t answer a question
-  about production without it. That&rsquo;s what software actually costs once it&rsquo;s
-  live.
+  I don&rsquo;t have reliable before-and-after performance numbers, so I don&rsquo;t quote one. The
+  result was a supported runtime, current dependencies, and a codebase that can use current .NET
+  libraries.
 </p>
+
+<h2>Supporting it in production</h2>
 <p>
-  It changed how I write things now. The logging I added in 2025 is there because of
-  problems in 2023 where I couldn&rsquo;t explain what the system had done from its own
-  output. These days I log approval and role decisions from the start.
+  Most of the commits after the migration are support work: expiring SMTP certificates, approval
+  cases nobody had planned for, a validation rule that turned out to be wrong, and logging added
+  to answer questions about production behaviour. Because of that, I now log approval and role
+  decisions from the start.
 </p>
 
 <h2>Results</h2>
 <ul class="results">
-  <li><b>.NET 6</b><span>Moved off .NET Framework onto a supported runtime</span></li>
-  <li><b>2.5 years</b><span>Looked after in production rather than built and handed over</span></li>
-  <li><b>Full stack</b><span>Storefront, cart, approval workflow, notifications and data layer</span></li>
-  <li><b>Multi-site</b><span>Role and visibility rules scoped properly per site</span></li>
+  <li><b>.NET 6</b><span>Moved off .NET Framework to a supported runtime</span></li>
+  <li><b>2.5 years</b><span>Supported in production after the migration</span></li>
+  <li><b>Full stack</b><span>Storefront, cart, approvals, notifications and data layer</span></li>
+  <li><b>Multi-site</b><span>Role and visibility rules scoped per site</span></li>
 </ul>
-
 <p class="note">
-  Client and employer-customer names are withheld. No source code or proprietary schema
-  is reproduced here.
+  Client and employer-customer names are withheld. No source code or proprietary schema is shown.
 </p>
 
 </article>

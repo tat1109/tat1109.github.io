@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>InvoiceOcr — Koh Lim Tat</title>
-<meta name="description" content="A dependency-free C# library that reads invoices from PDF, Excel and CSV directly, with a from-scratch OCR fallback for scans. Built on .NET 10 using nothing but the base class library.">
+<title>InvoiceOcr | Koh Lim Tat</title>
+<meta name="description" content="A dependency-free C# library that reads invoice fields from PDF, Excel and CSV, with an OCR fallback for scans.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Koh Lim Tat">
-<meta property="og:title" content="InvoiceOcr — Koh Lim Tat">
-<meta property="og:description" content="A dependency-free C# library that reads invoices from PDF, Excel and CSV directly, with a from-scratch OCR fallback for scans. Built on .NET 10 using nothing but the base class library.">
+<meta property="og:title" content="InvoiceOcr | Koh Lim Tat">
+<meta property="og:description" content="A dependency-free C# library that reads invoice fields from PDF, Excel and CSV, with an OCR fallback for scans.">
 <meta property="og:url" content="https://tat1109.github.io/work/invoice-ocr.html">
 <meta property="og:image" content="https://tat1109.github.io/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -43,11 +43,10 @@
     <a class="back" href="../index.html#work">All work</a>
     <h1>InvoiceOcr</h1>
     <p class="lede">
-      A C# library that reads invoices out of PDF, Excel and CSV files, with an OCR
-      fallback for scans. No third-party packages at all &mdash; the PDF parser, the
-      <code>.xlsx</code> reader and the OCR pipeline are all written against the base class
-      library. This is a personal project, and the only one on this site with code you can
-      actually read.
+      A C# library that reads invoice fields from PDF, Excel and CSV files, with an OCR fallback
+      for scanned images. It has no third-party packages: the PDF parser, the .xlsx reader and the
+      OCR pipeline use only the .NET base class library. This is a personal project and the code is
+      on GitHub.
     </p>
     <dl class="cs-meta">
       <div><dt>Role</dt><dd>Personal project</dd></div>
@@ -63,28 +62,23 @@
 
 <h2>Why I built it</h2>
 <p>
-  At iRealz I worked on an accounts-payable pipeline that picked invoices out of a mailbox,
-  pushed the attachments into Azure Blob Storage, pulled the fields out, and posted them
-  into the MRI accounts-payable module. The extraction step was the part I kept thinking
-  about afterwards. It was the piece that decided whether the rest of the pipeline could be
-  trusted, and it was the piece most dependent on libraries I hadn&rsquo;t written.
+  At iRealz I worked on an accounts payable pipeline that took invoices from a mailbox, stored the
+  attachments in Azure Blob Storage, extracted the fields and posted them to the MRI accounts
+  payable module. The extraction step depended most on third-party libraries, so I wanted to
+  build that part myself.
 </p>
 <p>
-  So I rebuilt that one piece on my own terms, to find out what it actually takes. The
-  constraint I set was no NuGet packages &mdash; nothing but what ships with .NET. Partly to
-  understand the file formats properly instead of treating them as something a library
-  handles for me, and partly because a dependency-free assembly is much easier to drop into
-  a locked-down corporate environment where every new package is a procurement conversation.
+  I set one constraint: no NuGet packages. That meant learning the file formats properly, and it
+  makes the library easy to use in locked-down environments where every new package needs approval.
 </p>
 
 <h2>What it does</h2>
 <p>
-  One entry point, <code>InvoiceReader</code>, takes a path, a <code>Stream</code> or a byte
-  array and gives back a <code>ReadResult</code>. Digital PDFs, <code>.xlsx</code> and CSV
-  are read directly from their text; PNG and BMP scans go through the OCR path, which needs
-  a trained model. There&rsquo;s also a CLI with three verbs &mdash; <code>parse</code> for a
-  single file, <code>batch</code> for a folder, and <code>table</code> for row-per-invoice
-  Excel exports &mdash; all of which can emit CSV or JSON.
+  <code>InvoiceReader</code> takes a path, a <code>Stream</code> or a byte array and returns a
+  <code>ReadResult</code>. Digital PDFs, <code>.xlsx</code> and CSV are read from their text; PNG
+  and BMP scans go through OCR, which needs a trained model. A CLI has three commands:
+  <code>parse</code> for one file, <code>batch</code> for a folder, and <code>table</code> for
+  row-per-invoice Excel exports, each with CSV or JSON output.
 </p>
 
 <figure>
@@ -117,147 +111,83 @@
   <path class="diag-line" d="M490 52 H516 V112 H534"/><path class="diag-arrow" d="M540 112 l-7 -4 v8 z"/>
   <path class="diag-line" d="M490 194 H516 V134 H534"/><path class="diag-arrow" d="M540 134 l-7 -4 v8 z"/>
 </svg>
-<figcaption>Both paths end in the same field extraction, so callers handle a scan and a digital PDF identically apart from checking the confidence score.</figcaption>
+<figcaption>Both paths end in the same field extraction, so callers handle scans and digital PDFs the same way apart from the confidence score.</figcaption>
 </figure>
 
-<h2>Reading PDFs without trusting the xref table</h2>
+<h2>Reading PDFs</h2>
 <p>
-  A PDF normally tells you where its objects live through a cross-reference table at the
-  end of the file. The tidy way to parse one is to read that table and jump to the offsets
-  it gives you. I don&rsquo;t do that. The parser scans the file for object definitions
-  directly and builds its own map.
-</p>
-<p>
-  That&rsquo;s more work and it reads more of the file than it strictly needs to. The reason
-  is that invoices arrive as email attachments from other people&rsquo;s systems, and those
-  files are not always well-formed. A damaged cross-reference table, or an incremental
-  update that leaves stale offsets behind, breaks the tidy approach completely while the
-  document itself is still perfectly readable. Scanning doesn&rsquo;t care.
+  A PDF normally lists its object locations in a cross-reference table at the end of the file. My
+  parser ignores that table and scans the file for object definitions directly. It is slower and
+  reads more of the file, but invoices come from other companies&rsquo; systems, and a damaged
+  cross-reference table or stale offsets from incremental updates would otherwise make a readable
+  file fail. In an AP pipeline, a rejected invoice means someone processes it by hand.
 </p>
 
-<div class="callout">
-  <span class="callout-label">The trade I made</span>
-  <p>
-    Slower parsing and more code, in exchange for not failing on files that a stricter
-    parser would reject. For a pipeline where a rejected invoice means somebody opens it by
-    hand, that trade is worth making.
-  </p>
-</div>
-
-<h2>Three states, not two</h2>
+<h2>Field results</h2>
 <p>
-  The design decision I&rsquo;m most pleased with is small. Every field comes back as a
-  <code>Field&lt;T&gt;</code> with separate <code>Found</code> and <code>Parsed</code> flags,
-  alongside both the raw printed text and the typed value.
+  Each field is returned as a <code>Field&lt;T&gt;</code> with separate <code>Found</code> and
+  <code>Parsed</code> flags, plus the raw text and the typed value. That separates three cases: the
+  field isn&rsquo;t on the document, the field is printed but didn&rsquo;t parse as a date or number,
+  and the field parsed cleanly. The middle case is the one a person needs to check, and a nullable
+  type would hide it.
 </p>
 <p>
-  That lets the library distinguish three situations that a plain <code>decimal?</code> or
-  <code>string?</code> would flatten into two: the field isn&rsquo;t on the document at all;
-  the field is printed but didn&rsquo;t convert to a real date or number; the field is
-  printed and parsed cleanly. The middle case is the interesting one, because it&rsquo;s
-  where a human needs to look, and it&rsquo;s exactly the case a nullable type hides.
-</p>
-<p>
-  The same principle runs through the rest of the API. Nothing is inferred that
-  wasn&rsquo;t printed &mdash; no due date calculated from payment terms, no total derived
-  from the line items. If it isn&rsquo;t on the invoice, it stays &ldquo;not found&rdquo;. A
-  <code>TotalsConsistent</code> flag reports whether subtotal plus tax actually equals the
-  printed total rather than quietly correcting it, and anything questionable goes into a
-  <code>Warnings</code> list instead of an exception.
+  The library doesn&rsquo;t infer values that aren&rsquo;t printed. It won&rsquo;t calculate a due
+  date from payment terms or a total from line items. A <code>TotalsConsistent</code> flag reports
+  whether subtotal plus tax equals the printed total, and questionable values go into a
+  <code>Warnings</code> list.
 </p>
 
-<h3>Failure that doesn&rsquo;t stop the batch</h3>
+<h2>Errors</h2>
 <p>
-  Bad input never throws. It comes back as a typed <code>ReadError</code> &mdash;
-  <code>NoTextLayer</code> for a scanned PDF, <code>Encrypted</code> for a password-protected
-  file, <code>ModelRequired</code> when an image arrives without a model loaded, and so on
-  &mdash; each with a message saying what to do about it. When the CLI walks a folder, one
-  unreadable file is logged and the other hundred still process. The exit codes follow the
-  same idea: <code>0</code> for clean, <code>2</code> for a hard error, and a separate
-  <code>3</code> for &ldquo;finished, but some of these need a human look&rdquo;, which is the
-  state that actually matters in a scheduled job.
+  Bad input returns a typed <code>ReadError</code> instead of throwing: <code>NoTextLayer</code>
+  for a scanned PDF, <code>Encrypted</code> for a password-protected file,
+  <code>ModelRequired</code> for an image with no model loaded, and so on, each with a message
+  saying what to do. In batch mode an unreadable file is logged and the rest are processed. Exit
+  codes are 0 for success, 2 for a hard error, and 3 for &ldquo;finished, but some files need
+  checking&rdquo;, which is useful for scheduled jobs.
 </p>
 
-<h2>Table-style Excel exports</h2>
+<h2>Excel exports</h2>
 <p>
-  Not every invoice arrives as a document. Some come as a spreadsheet export with one
-  invoice per row, and those are a different parsing problem &mdash; you&rsquo;re matching
-  header columns rather than reading a layout. If a header row has at least three
-  recognisable columns, the reader switches modes and returns one record per row, putting
-  everything it doesn&rsquo;t map to a standard field into an <code>Extra</code> dictionary.
-</p>
-<p>
-  The thing that made this work was noticing that in the exports I was testing against, the
-  invoice number is labelled &ldquo;Booking Number&rdquo;. It&rsquo;s the same value doing
-  the same job under a different name. That&rsquo;s the sort of detail you only find by
-  reading real files rather than designing against an idealised invoice.
+  Some invoices arrive as spreadsheet exports with one invoice per row. If a header row has at
+  least three recognised columns, the reader switches to table mode and returns one record per
+  row, with unmapped columns in an <code>Extra</code> dictionary. In the exports I tested with,
+  the invoice number column is labelled &ldquo;Booking Number&rdquo;, which I only found by
+  reading real files.
 </p>
 
-<h2>The OCR path</h2>
+<h2>OCR</h2>
 <p>
-  OCR is only used for pictures, and all of it is written from scratch: PNG decoding,
-  greyscale conversion, Sauvola adaptive binarisation, deskew, table-rule removal,
-  connected-component labelling, layout analysis, glyph feature extraction, k-nearest-
-  neighbour recognition, and a context pass that fixes the usual confusions between O and 0,
-  or l and I and 1.
+  OCR is only used for images, and it is written from scratch: PNG decoding, greyscale conversion,
+  Sauvola adaptive binarisation, deskew, table-line removal, connected-component labelling, layout
+  analysis, glyph features, k-nearest-neighbour recognition, and a pass that fixes common
+  confusions such as O and 0, or l, I and 1. I used k-NN because it has no dependencies, is easy to
+  reason about, and improves as users add labelled examples from their own invoices.
 </p>
 <p>
-  I chose k-NN deliberately. It&rsquo;s not the strongest classifier available, but it has
-  no dependencies, it&rsquo;s easy to reason about, and it improves just by adding more
-  labelled examples &mdash; which suits a tool where the user has their own invoices and
-  can train it on those.
+  OCR has only been tested on synthetic data, at about a 7.6% character error rate. I haven&rsquo;t
+  validated it on real scans. The direct-read paths are the ones I&rsquo;d use in production.
 </p>
-
-<div class="callout">
-  <span class="callout-label">Where this one is weak</span>
-  <p>
-    The OCR path has only been measured against synthetic training data, at roughly a 7.6%
-    character error rate. I haven&rsquo;t validated it on real scans, so I don&rsquo;t claim
-    it works on them. The direct-read paths are the ones I&rsquo;d stand behind in
-    production; OCR is the fallback and it&rsquo;s the unfinished part.
-  </p>
-</div>
 
 <h2>Results</h2>
 <ul class="results">
   <li><b>120 PDFs</b><span>A real batch where every subtotal + tax = total check passed</span></li>
-  <li><b>109 rows</b><span>A table-style Excel export read end to end, one record per row</span></li>
-  <li><b>0 dependencies</b><span>Base class library only, so it drops into locked-down environments</span></li>
-  <li><b>~7.6% CER</b><span>OCR character error rate, synthetic data only &mdash; not yet validated on real scans</span></li>
+  <li><b>109 rows</b><span>A table-style Excel export read end to end</span></li>
+  <li><b>0 dependencies</b><span>Base class library only</span></li>
+  <li><b>~7.6% CER</b><span>OCR character error rate on synthetic data only</span></li>
 </ul>
 
-<h2>What I took from it</h2>
+<h2>How it was built</h2>
 <p>
-  Writing a PDF parser and an <code>.xlsx</code> reader by hand changed how I read file
-  format problems. Both formats are far more approachable than their reputation suggests
-  once you&rsquo;ve sat with the specification, and knowing what&rsquo;s actually in the
-  container makes debugging a library that handles it for you much faster.
-</p>
-<p>
-  The broader lesson was about what a reader should promise. My first instinct was to make
-  the output as complete as possible &mdash; derive the due date, compute the total when
-  it&rsquo;s missing. That&rsquo;s the wrong promise for a finance system. A field that was
-  guessed and a field that was read are different things, and the moment you blur them
-  nobody downstream can tell which numbers to trust.
-</p>
-
-<h2>How this was built</h2>
-<p>
-  I designed the library, set the constraints, chose the approach for each format, and
-  tested it against my own real invoice exports. The implementation was written with the
-  help of Claude, Anthropic&rsquo;s AI assistant, working from those specifications. It
-  follows published standards &mdash; ISO 32000-1 for PDF, ECMA-376 for Office Open XML,
-  the W3C PNG specification, and Sauvola and Pietik&auml;inen&rsquo;s 1999 paper on adaptive
-  binarisation &mdash; rather than being ported from any existing project.
-</p>
-<p>
-  I&rsquo;m saying so plainly because it&rsquo;s how I work now, and because a portfolio
-  that hides it is worth less than one that doesn&rsquo;t. The judgement in here is the part
-  I&rsquo;d defend in an interview: why scan for PDF objects instead of trusting the xref
-  table, why three field states instead of two, why nothing gets inferred.
+  I designed the library, set the constraints, chose the approach for each format, and tested it
+  against my own invoice exports. The implementation was written with Claude, Anthropic&rsquo;s AI
+  assistant, working from my specifications. It follows the published standards (ISO 32000-1 for
+  PDF, ECMA-376 for Office Open XML, the W3C PNG specification, and Sauvola and
+  Pieti&auml;inen&rsquo;s 1999 paper on adaptive binarisation) rather than porting an existing project.
 </p>
 <p class="note">
-  Built against real invoice exports, which are not included in the repository.
+  Tested against real invoice exports, which are not included in the repository.
 </p>
 
 </article>

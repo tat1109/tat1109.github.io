@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Document Generation Service — Koh Lim Tat</title>
-<meta name="description" content="Replacing a property platform's built-in report engine with a .NET 6 mail-merge document service, and fixing the 10x performance regression that came with it.">
+<title>Document Generation Service | Koh Lim Tat</title>
+<meta name="description" content="A .NET 6 Windows Service that replaced a property platform's report engine with Word templates and PDFs, and the SQL Server query rewrite that fixed a slow report.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Koh Lim Tat">
-<meta property="og:title" content="Document Generation Service — Koh Lim Tat">
-<meta property="og:description" content="Replacing a property platform's built-in report engine with a .NET 6 mail-merge document service, and fixing the 10x performance regression that came with it.">
+<meta property="og:title" content="Document Generation Service | Koh Lim Tat">
+<meta property="og:description" content="A .NET 6 Windows Service that replaced a property platform's report engine with Word templates and PDFs, and the SQL Server query rewrite that fixed a slow report.">
 <meta property="og:url" content="https://tat1109.github.io/work/document-generation.html">
 <meta property="og:image" content="https://tat1109.github.io/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -43,9 +43,9 @@
     <a class="back" href="../index.html#work">All work</a>
     <h1>Document Generation Service</h1>
     <p class="lede">
-      We moved reporting off the property platform&rsquo;s built-in engine and onto a .NET 6
-      service that merges data into Word templates. It worked, but one report came out ten
-      times slower, and working out why took me somewhere I didn&rsquo;t expect.
+      Replaced the property platform&rsquo;s built-in reporting engine with a .NET 6 service that
+      merges data into Word templates and renders PDFs. One migrated report ran ten times slower,
+      and I fixed it by rewriting the query.
     </p>
     <dl class="cs-meta">
       <div><dt>Role</dt><dd>Sole developer</dd></div>
@@ -59,27 +59,25 @@
 <div class="wrap">
 <article class="cs-body">
 
-<h2>The problem</h2>
+<h2>Background</h2>
 <p>
-  Operational reporting ran through the reporting engine built into the property
-  management platform. It worked, but it limited us. Layouts could only do what the vendor
-  tool allowed, finance wanted documents in Word and PDF, and any layout change meant
-  going into the vendor&rsquo;s designer instead of into source control.
+  Operational reports ran through the reporting engine built into the property management
+  platform. Layouts were limited to what the vendor tool supported, finance wanted Word and PDF
+  output, and layout changes were made in the vendor&rsquo;s designer rather than in source control.
 </p>
 <p>
-  So the plan was to move document generation into our own service: templates written in
-  Word, merged with live data, rendered to PDF. The report logic itself would stay as it
-  was, so the numbers would match what users already relied on.
+  The plan was to move document generation into our own service: Word templates merged with live
+  data and rendered to PDF. The report logic would stay the same so the figures matched what users
+  already relied on.
 </p>
 
 <h2>What I built</h2>
 <p>
-  A .NET 6 <strong>Windows Service</strong>, hosted with
-  <code>Microsoft.Extensions.Hosting.WindowsServices</code>, that polls for queued document
-  requests and works through them on a schedule. For each one it pulls the dataset from
-  SQL Server, merges it into a Word template using the <strong>Telerik Document
-  Processing</strong> libraries, renders the result to PDF, and delivers it either to a
-  network location or by email through Microsoft Graph.
+  A .NET 6 <strong>Windows Service</strong> (hosted with
+  <code>Microsoft.Extensions.Hosting.WindowsServices</code>) that polls for queued document
+  requests. For each request it loads the dataset from SQL Server, merges it into a Word template
+  with the <strong>Telerik Document Processing</strong> libraries, renders a PDF, and delivers it
+  to a network folder or by email through Microsoft Graph.
 </p>
 
 <figure>
@@ -118,78 +116,49 @@
   <path class="diag-line" d="M528 104 H556 V75 H578"/><path class="diag-arrow" d="M584 75 l-7 -4 v8 z"/>
   <path class="diag-line" d="M528 130 H556 V155 H578"/><path class="diag-arrow" d="M584 155 l-7 -4 v8 z"/>
 </svg>
-<figcaption>Request flow. Templates sit in source control as .docx files, so a layout change goes through normal code review.</figcaption>
+<figcaption>Request flow. Templates are .docx files in source control, so layout changes go through code review.</figcaption>
 </figure>
 
-<h2>The decision that caused the problem</h2>
+<h2>The slow report</h2>
 <p>
-  To make sure the migrated reports gave the same figures as the originals, I reused the
-  existing report definitions as they were, including the SQL functions the original
-  report designer depended on. For correctness that was the right call, and it worked. The
-  output matched.
+  To keep the figures identical, I reused the existing report definitions as they were, including
+  the SQL functions the original report designer called. The output matched, but several reports
+  were much slower through the new service. The worst took <strong>over ten minutes</strong>.
 </p>
 <p>
-  For performance it was a different story. Reports that had been fine in the vendor engine
-  were now much slower through our service, and the worst one took
-  <strong>over ten minutes</strong>. At that point users assume the system has frozen.
-</p>
-
-<div class="callout">
-  <span class="callout-label">Where I could have gone wrong</span>
-  <p>
-    The obvious explanation was that the new service was to blame. New libraries, new
-    hosting model, new I/O path. All reasonable suspects, and none of them was the cause.
-  </p>
-</div>
-
-<h2>Finding the real cause</h2>
-<p>
-  Instead of guessing at the application layer, I took the query into SQL Server and read
-  the <strong>execution plan</strong>. The cost wasn&rsquo;t in rendering the document, or
-  in the service, or in moving data around. Nearly all of it sat in a
-  <strong>subquery</strong> that came from the original report definition. It was being
-  evaluated far more often than the plan could cope with, because the new execution path
-  was feeding it a lot more rows than before.
-</p>
-<p>
-  In other words the service wasn&rsquo;t slow. It had removed something that happened to
-  be keeping a bad query small.
+  The new service, libraries and hosting were the first suspects, so I checked the query on its
+  own in SQL Server and read the <strong>execution plan</strong>. Almost all of the cost was in a
+  correlated <strong>subquery</strong> from the original report definition. The new execution
+  path passed it far more rows than the vendor engine had, and it was evaluated once per row.
 </p>
 
-<h3>The fix</h3>
+<h2>The fix</h2>
 <p>
-  I rewrote the query to return the same result without the subquery, restructuring it so
-  the work happened once across a set rather than repeatedly for each row. Before release I
-  checked the output against the original report to confirm it was identical.
+  I rewrote the query to get the same result without the subquery, so the work is done once over
+  the set instead of once per row. Before release I compared the output with the original report
+  to confirm it was identical.
 </p>
-
-<div class="callout">
-  <span class="callout-label">Worth noting</span>
-  <p>
-    <strong>I didn&rsquo;t add an index.</strong> That would have been the quick reflex,
-    but it would only have hidden the problem, and it would have added write cost and
-    maintenance to a shared production database for good. The query was the thing that was
-    wrong, so that&rsquo;s what I fixed.
-  </p>
-</div>
+<p>
+  I did not add an index. The query was the problem, and an index on a shared production database
+  would have added write cost and maintenance without fixing it.
+</p>
 
 <h2>Results</h2>
 <ul class="results">
-  <li><b>10+ min &rarr; &lt;1 min</b><span>Runtime of the worst report, down by more than 90%</span></li>
-  <li><b>0 new indexes</b><span>No extra write overhead or schema change on a shared production database</span></li>
+  <li><b>10+ min &rarr; &lt;1 min</b><span>Runtime of the slowest report</span></li>
+  <li><b>0 new indexes</b><span>No schema change on the shared production database</span></li>
   <li><b>Identical output</b><span>Checked against the original reports before release</span></li>
-  <li><b>Templates in Git</b><span>Layout changes became normal code changes instead of vendor-designer edits</span></li>
+  <li><b>Templates in Git</b><span>Layout changes are now normal code changes</span></li>
 </ul>
 
-<h2>What I took from it</h2>
+<h2>What I do differently now</h2>
 <p>
-  I still think reusing the old query logic was the right decision. It made correctness
-  something I could actually verify. What I got wrong was assuming that logic which runs
-  fine in one context will run fine in another. Now, when I migrate something, I profile
-  the SQL I&rsquo;m bringing across rather than trusting it because it used to work.
+  Reusing the old query logic was still the right choice, because it let me verify the numbers.
+  The mistake was assuming SQL that ran fine in one context would run fine in another. When I
+  migrate reports now, I check the execution plans of the queries I bring across before release.
 </p>
 <p class="note">
-  Client and property names are withheld. No source code or proprietary schema is reproduced here.
+  Client and property names are withheld. No source code or proprietary schema is shown.
 </p>
 
 </article>

@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Power BI Reporting on MRI Data — Koh Lim Tat</title>
-<meta name="description" content="Ten-plus Power BI charts built on MRI property data to client specification — and an honest account of what I would design differently.">
+<title>Power BI Reporting on MRI Data | Koh Lim Tat</title>
+<meta name="description" content="More than ten Power BI charts over MRI property data, and what I would change about the layout.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Koh Lim Tat">
-<meta property="og:title" content="Power BI Reporting on MRI Data — Koh Lim Tat">
-<meta property="og:description" content="Ten-plus Power BI charts built on MRI property data to client specification — and an honest account of what I would design differently.">
+<meta property="og:title" content="Power BI Reporting on MRI Data | Koh Lim Tat">
+<meta property="og:description" content="More than ten Power BI charts over MRI property data, and what I would change about the layout.">
 <meta property="og:url" content="https://tat1109.github.io/work/power-bi-reporting.html">
 <meta property="og:image" content="https://tat1109.github.io/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -43,13 +43,12 @@
     <a class="back" href="../index.html#work">All work</a>
     <h1>Power BI Reporting on MRI Data</h1>
     <p class="lede">
-      More than ten charts built on live property management data, delivered to what the
-      client asked for. I&rsquo;ve included it because of what it taught me about the gap
-      between meeting a requirement and actually solving the problem.
+      More than ten Power BI charts over MRI property data, built to the client&rsquo;s
+      requirements. The data model held up well; the page layout is the part I would change.
     </p>
     <dl class="cs-meta">
       <div><dt>Role</dt><dd>Developer</dd></div>
-      <div><dt>Period</dt><dd>iRealz, 2022 &ndash; 2025</dd></div>
+      <div><dt>Period</dt><dd>iRealz, 2022 to 2025</dd></div>
       <div><dt>Stack</dt><dd>Power BI, DAX, SQL Server</dd></div>
       <div><dt>Source</dt><dd>MRI Property Management data</dd></div>
     </dl>
@@ -59,69 +58,39 @@
 <div class="wrap">
 <article class="cs-body">
 
-<h2>Context</h2>
+<h2>Background</h2>
 <p>
-  The property management platform holds everything that matters operationally: leases,
-  tenancies, arrears, transactions. But getting at it means running reports and reading
-  tables. Management wanted the overall picture instead: trends over time, comparisons
-  between properties, and enough warning to spot a problem before it turned into an arrears
-  conversation.
+  The property platform holds leases, tenancies, arrears and transactions, but getting an overview
+  meant running reports and reading tables. Management wanted trends over time, comparisons between
+  properties, and early warning of arrears.
 </p>
 
 <h2>What I built</h2>
-<p>
-  A Power BI reporting layer over the MRI data, with <strong>more than ten charts</strong>
-  covering the measures the client asked for. There were three parts to it, and only one of
-  them is the charts:
-</p>
 <ul>
-  <li><strong>Getting the data out correctly.</strong> Modelling the relevant part of the property schema so a number on a chart means the same thing it means in the source system. Most of the risk is here. A chart that quietly defines occupancy differently from the platform is worse than having no chart at all.</li>
-  <li><strong>Measures in DAX.</strong> The calculations behind each visual, including the time comparisons that make a trend mean something.</li>
-  <li><strong>The visuals</strong>, built to the requirements we were given.</li>
+  <li><strong>Data model:</strong> modelled the relevant part of the property schema so each figure means the same as it does in the platform (for example, how occupancy is defined).</li>
+  <li><strong>DAX measures:</strong> the calculations behind each chart, including period-over-period comparisons for the trend charts.</li>
+  <li><strong>Charts:</strong> more than ten visuals, built to the requirements we were given.</li>
 </ul>
 
-<h2>What I&rsquo;d do differently</h2>
+<h2>What I would change</h2>
 <p>
-  The client asked for a particular set of charts and I built them. But the result puts a
-  lot of information on one page, and I don&rsquo;t think it works as well as a dashboard
-  should.
-</p>
-
-<div class="callout">
-  <span class="callout-label">What I think now</span>
-  <p>
-    A dashboard isn&rsquo;t every chart someone asked for, collected in one place. It
-    should answer a few questions straight away, mainly what changed and what needs
-    attention, and keep the rest one click further in. When everything competes for the
-    same screen, nothing stands out, and you have to already know what you&rsquo;re looking
-    for to find it.
-  </p>
-</div>
-
-<p>
-  What I&rsquo;d do now is ask, for each chart requested, what decision it&rsquo;s meant to
-  support. Then lead with a few headline measures and move the rest to drill-through pages.
-  That conversation belongs in the requirements stage, though. By the time the charts
-  exist, everyone has got used to them.
+  I built the set of charts the client asked for, but the result puts too much on one page. It
+  works if you already know what you&rsquo;re looking for, and less well as a quick overview.
 </p>
 <p>
-  I&rsquo;ve included this project because of that gap rather than in spite of it. The
-  technical side held up: the data model, the measures, the accuracy. The design judgement
-  came later, from looking at what I&rsquo;d built and being honest about how well it
-  worked for the person reading it.
+  Next time I would ask, for each requested chart, what decision it supports, then put a few
+  headline measures on the first page and move the rest to drill-through pages. That needs to
+  happen during requirements, before the charts are built and people are used to them.
 </p>
 
 <h2>Results</h2>
 <ul class="results">
-  <li><b>10&plus; charts</b><span>Built to client specification on live property data</span></li>
-  <li><b>Numbers that match</b><span>Data modelled so figures reconcile with the source platform</span></li>
+  <li><b>10+ charts</b><span>Built to client specification on live property data</span></li>
+  <li><b>Figures reconcile</b><span>Data model matches the source platform</span></li>
   <li><b>DAX measures</b><span>Including the time comparisons behind the trend charts</span></li>
-  <li><b>What I&rsquo;d change</b><span>Raise the layout question during requirements instead of noticing it afterwards</span></li>
 </ul>
-
 <p class="note">
-  Client and property names are withheld. No data, source code or proprietary schema is
-  reproduced here.
+  Client and property names are withheld. No data, source code or proprietary schema is shown.
 </p>
 
 </article>

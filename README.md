@@ -1,58 +1,36 @@
-# Koh Lim Tat — Portfolio
+# tat1109.github.io
 
-**Live at [tat1109.github.io](https://tat1109.github.io)**
+Portfolio site for Koh Lim Tat, backend software engineer (C#, .NET, SQL Server).
+Live at [tat1109.github.io](https://tat1109.github.io).
 
-Backend software engineer working in C# and .NET. This site collects six projects
-from five years of work — payment integrations, legacy modernisation, document
-generation and SQL Server performance — with a write-up of each covering the
-problem, the decisions and how it turned out.
+Plain HTML, CSS and JavaScript. Open `index.html` or run `python -m http.server 8000`.
 
-Built with plain HTML, CSS and JavaScript. No framework, no build step, no
-dependencies. Clone it and open `index.html`.
-
-## Structure
+## Files
 
 ```
-index.html                              Home — about, work, experience, skills, contact
-work/document-generation.html           .NET 6 report service + SQL performance fix
-work/payment-transaction-history.html   Hong Kong FPS transaction history & QR payments
+index.html                              About, projects, experience, skills, contact
+work/invoice-ocr.html                   InvoiceOcr, dependency-free invoice reader (personal project)
+work/document-generation.html           .NET 6 report service and SQL Server query fix
+work/payment-transaction-history.html   Hong Kong FPS transaction history and QR payments
 work/retailer365.html                   .NET 8 daily sales submission portal
-work/purchase365.html                   Internal procurement store, .NET Framework → .NET 6
+work/purchase365.html                   Procurement store, .NET Framework to .NET 6
 work/mri-customisation.html             MRI Property Management screens and reports
 work/power-bi-reporting.html            Power BI reporting over property data
-css/style.css                           Styling, light + dark theme
-js/main.js                              Theme toggle, scroll reveal, active nav
-assets/                                 Downloadable résumé
-```
-
-## Local development
-
-No tooling required. Open `index.html` directly, or serve the folder if you'd
-rather test over HTTP:
-
-```bash
-python -m http.server 8000
+css/style.css                           Styles, light and dark theme
+js/main.js                              Theme toggle and active nav link
+assets/                                 Resume (Word and PDF) and social preview image
 ```
 
 ## Deployment
 
-Published with GitHub Pages from `main` at the repository root. Pushing to `main`
-redeploys. `.nojekyll` is present so Jekyll doesn't process the files.
+GitHub Pages publishes `main` from the repository root.
 
-## Updating the résumé
+## Resume
 
-Replace `assets/Koh-Lim-Tat-Resume.pdf`, keeping the filename so the download link
-on the site keeps working.
+Replace `assets/Koh-Lim-Tat-Resume.docx` and `assets/Koh-Lim-Tat-Resume.pdf`, keeping
+the file names so the links on the site keep working.
 
-## A note on the projects
+## Note
 
-Everything described here was built for private employers. There's no source code
-in this repository beyond the site itself, and no client names, schema or
-credentials appear anywhere. Each case study is written at the level of detail I
-can share, and says plainly which parts of a project were mine and which were a
-colleague's.
-
-## Contact
-
-- Email — [tat1109.ltk@gmail.com](mailto:tat1109.ltk@gmail.com)
-- LinkedIn — [koh-lim-tat](https://www.linkedin.com/in/koh-lim-tat/)
+The work case studies are from private employers. No client names, source code,
+schema or credentials are included.
