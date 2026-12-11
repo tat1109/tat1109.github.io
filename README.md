@@ -9,6 +9,8 @@ Plain HTML, CSS and JavaScript. Open `index.html` or run `python -m http.server 
 
 ```
 index.html                              About, projects, experience, skills, contact
+work/warehouse-modernisation.html       Warehouse app rewrite: React, .NET 10, PostgreSQL
+work/database-sync.html                 SQL Server to AWS RDS sync job
 work/invoice-ocr.html                   InvoiceOcr, dependency-free invoice reader (personal project)
 work/document-generation.html           .NET 6 report service and SQL Server query fix
 work/payment-transaction-history.html   Hong Kong FPS transaction history and QR payments

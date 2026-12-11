@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warehouse system rewrite | Koh Lim Tat</title>
+<meta name="description" content="Rebuilding a WinForms warehouse system on React, a .NET 10 API and PostgreSQL, one screen at a time while the old app stays in use.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Koh Lim Tat">
+<meta property="og:title" content="Warehouse system rewrite | Koh Lim Tat">
+<meta property="og:description" content="Rebuilding a WinForms warehouse system on React, a .NET 10 API and PostgreSQL, one screen at a time while the old app stays in use.">
+<meta property="og:url" content="https://tat1109.github.io/work/warehouse-modernisation.html">
+<meta property="og:image" content="https://tat1109.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Koh Lim Tat, Backend Software Engineer. C#, .NET, ASP.NET Core, SQL Server.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9881;</text></svg>">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="../index.html">Koh Lim Tat<span>.</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#contact" class="nav-cta">Contact</a>
+      <button class="theme-btn" type="button" aria-label="Switch to dark theme">
+        <svg class="sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="cs-head">
+  <div class="wrap">
+    <a class="back" href="../index.html#work">All work</a>
+    <h1>Warehouse system rewrite</h1>
+    <p class="lede">
+      Moving a WinForms warehouse management system onto React, a .NET 10 API and
+      PostgreSQL, one screen at a time, while the old system stays in use. I lead the
+      rewrite. It is still in progress, so this page covers the decisions made so far and the
+      first screens, not a finished product.
+    </p>
+    <dl class="cs-meta">
+      <div><dt>Role</dt><dd>Lead on the rewrite</dd></div>
+      <div><dt>Period</dt><dd>2026, ongoing</dd></div>
+      <div><dt>Stack</dt><dd>React, TypeScript, Ant Design, .NET 10, EF Core, PostgreSQL</dd></div>
+      <div><dt>Where</dt><dd>Happy System, logistics</dd></div>
+    </dl>
+  </div>
+</div>
+
+<div class="wrap">
+<article class="cs-body">
+
+<h2>The starting point</h2>
+<p>
+  The warehouse team runs on a Windows desktop app built with WinForms over SQL Server.
+  It works, and people use it all day, which rules out switching it off for a big-bang
+  rewrite. So the plan is to replace it page by page: each screen gets rebuilt on the new
+  stack, checked against the old one, and switched over, while everything else keeps
+  running on the old app.
+</p>
+<p>
+  There are three tracks running side by side: the screens move from WinForms to React,
+  the business logic moves to a .NET 10 API, and the data moves from SQL Server to
+  PostgreSQL.
+</p>
+
+<figure>
+<svg viewBox="0 0 720 170" role="img" aria-label="Diagram of the three migration tracks. Frontend: WinForms to React, TypeScript and Ant Design. Backend: legacy .NET to a .NET 10 API in four layers. Database: SQL Server to PostgreSQL through a bulk copy tool.">
+  <rect class="diag-box" x="8" y="10" width="200" height="44" rx="8"/>
+  <text class="diag-label" x="108" y="37" text-anchor="middle">WinForms screens</text>
+  <rect class="diag-box-accent" x="380" y="10" width="332" height="44" rx="8"/>
+  <text class="diag-label" x="546" y="37" text-anchor="middle">React + TypeScript + Ant Design</text>
+  <rect class="diag-box" x="8" y="63" width="200" height="44" rx="8"/>
+  <text class="diag-label" x="108" y="90" text-anchor="middle">Logic in the desktop app</text>
+  <rect class="diag-box-accent" x="380" y="63" width="332" height="44" rx="8"/>
+  <text class="diag-label" x="546" y="83" text-anchor="middle">.NET 10 API</text>
+  <text class="diag-sub" x="546" y="98" text-anchor="middle">Api &middot; Application &middot; Domain &middot; Infrastructure</text>
+  <rect class="diag-box" x="8" y="116" width="200" height="44" rx="8"/>
+  <text class="diag-label" x="108" y="143" text-anchor="middle">SQL Server</text>
+  <rect class="diag-box-accent" x="380" y="116" width="332" height="44" rx="8"/>
+  <text class="diag-label" x="546" y="136" text-anchor="middle">PostgreSQL</text>
+  <text class="diag-sub" x="546" y="151" text-anchor="middle">loaded by a bulk copy tool</text>
+  <path class="diag-line" d="M208 32 H374"/><path class="diag-arrow" d="M380 32 l-7 -4 v8 z"/>
+  <path class="diag-line" d="M208 85 H374"/><path class="diag-arrow" d="M380 85 l-7 -4 v8 z"/>
+  <path class="diag-line" d="M208 138 H374"/><path class="diag-arrow" d="M380 138 l-7 -4 v8 z"/>
+</svg>
+<figcaption>Three tracks that move at different speeds. The old desktop app stays the reference until a screen has been switched over.</figcaption>
+</figure>
+
+<h2>The old code is the spec</h2>
+<p>
+  Nobody has a written specification for the old screens. What they do is whatever the
+  WinForms code does, including the odd cases users have come to rely on. So each new page
+  starts from the old form&rsquo;s source: which fields it shows, which dropdowns filter
+  which, what happens on save. The new page has to behave the same before anyone gets to
+  improve it.
+</p>
+<p>
+  That carried through to the layout. On the desktop, function screens open on their own,
+  not inside the main window. The React app does the same: the home screen with the office
+  tabs has its own layout, and each function page has a separate one with a breadcrumb and
+  a back button. Controls are mapped one to one where possible, for example a WinForms
+  dropdown list becomes an Ant Design <code>Select</code>, and a long list gets
+  search turned on.
+</p>
+
+<h2>The first screen</h2>
+<p>
+  The first page rebuilt is the import container tally sheet. Its code is grouped by
+  feature rather than by file type, with its own folders for types, API client, hooks,
+  components, pages and services. The next page copies that structure, so a developer who
+  knows one page can find their way around the next.
+</p>
+
+<div class="callout">
+  <span class="callout-label">Working before the API exists</span>
+  <p>
+    The frontend needs data before the backend endpoints are ready. A single
+    <code>USE_MOCK</code> switch at the API client layer decides whether calls return mock
+    data or hit the real API. Hooks and components never know which one they got, so
+    turning the switch off later changes nothing in them.
+  </p>
+</div>
+
+<h2>Splitting work between two people</h2>
+<p>
+  The work may be split between two developers, one on the frontend and one on the
+  backend. Folder structure doesn&rsquo;t solve that; agreeing on the data does. Each
+  endpoint gets a typed request and response that is marked as locked once both sides
+  agree, so each person can build against it without waiting for the other. A workbook
+  tracks every page by module and status, so it&rsquo;s clear what is waiting on whom.
+</p>
+
+<h2>Moving the data</h2>
+<p>
+  For the database I wrote a .NET 10 console tool that reads the SQL Server schema and
+  bulk-loads each table into PostgreSQL using Npgsql&rsquo;s binary <code>COPY</code>,
+  which is far faster than row-by-row inserts. Running it against real data showed what
+  the new schema has to cope with: dashes typed in as placeholder values, empty strings
+  and nulls used for the same thing, and text columns already full to their size limit.
+</p>
+<p>
+  Stored procedures don&rsquo;t convert automatically, so they are rewritten as PL/pgSQL
+  functions. The one that took the longest built SQL as a string and returned different
+  columns depending on its parameters. A PostgreSQL function needs one fixed return shape,
+  so the rewrite uses plain queries per branch and fills the missing columns with nulls,
+  keeping the output identical to what the app already expects. PostgreSQL also only
+  checks a function&rsquo;s types when it is called, not when it is created, so every
+  branch has to be run against real data before it counts as done.
+</p>
+
+<h3>The backend</h3>
+<p>
+  The API is split into four projects (Api, Application, Domain and Infrastructure) so the
+  business rules don&rsquo;t depend on the database. EF Core is mapped explicitly to
+  PostgreSQL&rsquo;s lowercase table and column names, since its default naming
+  doesn&rsquo;t match them. The data layer is tested against an in-memory SQLite
+  database, and the endpoints with <code>WebApplicationFactory</code> integration tests.
+</p>
+
+<h2>Where it stands</h2>
+<ul class="results">
+  <li><b>3 tracks</b><span>Screens, API and database moving in parallel, old app still in daily use</span></li>
+  <li><b>First page</b><span>Import tally sheet rebuilt in React, with the folder layout the rest will follow</span></li>
+  <li><b>Data tool</b><span>SQL Server to PostgreSQL bulk copy, written in .NET 10</span></li>
+  <li><b>Next</b><span>Switching the React pages and the API from mock data to live PostgreSQL</span></li>
+</ul>
+
+<h2>What I&rsquo;ve learned so far</h2>
+<p>
+  The hard part of a rewrite like this isn&rsquo;t the new stack. It&rsquo;s knowing
+  exactly what the old one does, and keeping the old and new versions in agreement while
+  both are live. Most of the decisions on this page are about that: reading the old form
+  first, locking the data contract early, and keeping mock data behind one switch.
+</p>
+
+<p class="note">
+  This is my current employer&rsquo;s system. Screens, table names, data and code are left
+  out, and there is no public repository for it.
+</p>
+
+</article>
+</div>
+
+<div class="wrap">
+  <nav class="cs-nav">
+    <a class="btn" href="../index.html#work">All work</a>
+    <a class="btn btn-primary" href="database-sync.html">Next: On-site to AWS database sync &rarr;</a>
+  </nav>
+</div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>&copy; <span data-year>2026</span> Koh Lim Tat</span>
+    <span><a href="mailto:tat1109.ltk@gmail.com">tat1109.ltk@gmail.com</a></span>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

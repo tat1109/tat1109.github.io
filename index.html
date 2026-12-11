@@ -104,12 +104,42 @@
     <div class="sec-head">
       <h2>Projects</h2>
       <p>
-        InvoiceOcr is a personal project and the code is on GitHub. The rest were done for employers,
-        so client names are left out and no source code is shown.
+        The first two are from my current job and InvoiceOcr is a personal project. The rest were done
+        for earlier employers. Client names are left out and no source code is shown.
       </p>
     </div>
 
     <div class="cards">
+
+      <a class="card" href="work/warehouse-modernisation.html">
+        <h3>Warehouse system rewrite</h3>
+        <p>
+          Replacing a WinForms warehouse app with React and a .NET 10 API, one screen at a time
+          while the old app stays in use, and moving its data from SQL Server to PostgreSQL.
+        </p>
+        <div class="metric">First screen rebuilt, and a .NET tool that bulk-loads SQL Server data into PostgreSQL</div>
+        <div class="tags">
+          <span class="tag">React</span><span class="tag">TypeScript</span>
+          <span class="tag">Ant Design</span><span class="tag">.NET 10</span>
+          <span class="tag">PostgreSQL</span><span class="tag">EF Core</span>
+        </div>
+        <span class="card-more">Read more</span>
+      </a>
+
+      <a class="card" href="work/database-sync.html">
+        <h3>On-site to AWS database sync</h3>
+        <p>
+          A console app that keeps six related tables in step between an on-site SQL Server and
+          AWS RDS. I fixed it up for unattended runs and chose a plain full comparison over a
+          faster incremental design that had two holes in it.
+        </p>
+        <div class="metric">Finished containers copied once, then frozen, with no schema changes</div>
+        <div class="tags">
+          <span class="tag">C#</span><span class="tag">.NET Framework</span>
+          <span class="tag">SQL Server</span><span class="tag">AWS RDS</span>
+        </div>
+        <span class="card-more">Read more</span>
+      </a>
 
       <a class="card" href="work/invoice-ocr.html">
         <h3>InvoiceOcr</h3>
