@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Purchase365 — Internal Procurement Store — Koh Lim Tat</title>
-<meta name="description" content="Modernising an internal e-commerce and purchase-approval system onto .NET 6 — storefront, shopping cart, multi-level approval workflow — then owning it in production for 2.5 years.">
+<title>Purchase365 internal procurement store — Koh Lim Tat</title>
+<meta name="description" content="Moving an internal ordering and purchase approval system from .NET Framework to .NET 6 (storefront, cart, multi-level approvals), then supporting it in production for 2.5 years.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Koh Lim Tat">
 <meta property="og:title" content="Purchase365 — Internal Procurement Store — Koh Lim Tat">
-<meta property="og:description" content="Modernising an internal e-commerce and purchase-approval system onto .NET 6 — storefront, shopping cart, multi-level approval workflow — then owning it in production for 2.5 years.">
+<meta property="og:description" content="Moving an internal ordering and purchase approval system from .NET Framework to .NET 6 (storefront, cart, multi-level approvals), then supporting it in production for 2.5 years.">
 <meta property="og:url" content="https://tat1109.github.io/work/purchase365.html">
 <meta property="og:image" content="https://tat1109.github.io/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -41,7 +41,7 @@
 <div class="cs-head">
   <div class="wrap">
     <a class="back" href="../index.html#work">All work</a>
-    <h1>Purchase365 — Internal Procurement Store</h1>
+    <h1>Purchase365 internal procurement store</h1>
     <p class="lede">
       An internal shopping site where staff order the supplies they need for work: gloves,
       protective clothing, consumables, in large quantities, all going through an approval
@@ -74,12 +74,8 @@
   It works like an internal version of an online shop, limited to a company catalogue.
   Staff across different sites browse products, add them to a cart and check out. Instead
   of paying, the order becomes a <strong>purchase request</strong> that goes through
-  approval before procurement acts on it. The volumes are large, because this is how the
+  approval before procurement acts on it. Order volumes are large, because this is how the
   whole workforce gets its day-to-day supplies.
-</p>
-<p>
-  The interesting part is the combination: a shopping experience people expect from
-  consumer sites at the front, and company approval and procurement rules behind it.
 </p>
 
 <h2>What I worked on</h2>
@@ -87,7 +83,7 @@
 <h3>The storefront</h3>
 <ul>
   <li>Product browsing and detail pages, with filtering and paged listings.</li>
-  <li>The shopping cart, including all the fiddly state problems carts have: items ending up against the wrong site, address book selection, quantity handling.</li>
+  <li>The shopping cart, including its state bugs: items ending up against the wrong site, address book selection, quantity handling.</li>
   <li>Order history with delivery status, so whoever raised the request can see where it actually is.</li>
   <li>Address book and multi-site handling. Staff order against the site they work at, and requests need to stay scoped to it.</li>
   <li>Responsive layout, since plenty of the users aren&rsquo;t sitting at a desk.</li>
@@ -95,8 +91,8 @@
 
 <h3>The approval workflow</h3>
 <p>
-  This is where the real risk sits. A request passes through pre-approvers and approvers,
-  and the rules about who can see and act on what are strict. A request has to reach the
+  A request passes through pre-approvers and approvers, and the rules about who can see and
+  act on what are strict. A request has to reach the
   right approvers for the right site and nobody else. A good chunk of my work here was
   fixing approval visibility and role validation, and adding enough logging to answer
   &ldquo;why did this request end up there?&rdquo; afterwards.
@@ -104,8 +100,8 @@
 
 <h3>Notifications</h3>
 <p>
-  Email is what keeps the workflow moving: approval requests, approval outcomes with the
-  current status attached, and confirmation links after checkout. One bug I found in 2025
+  The workflow runs on email: approval requests, approval outcomes with the current status
+  attached, and confirmation links after checkout. One bug I found in 2025
   was the attached document showing the status from <em>before</em> the approval rather
   than after it.
 </p>
@@ -164,29 +160,27 @@
   <li><strong>Configuration</strong> moved from <code>ConfigurationManager</code> to the <code>Microsoft.Extensions.Configuration</code> model.</li>
   <li><strong>Dependencies</strong> had to be replaced. Several Framework-era packages either had no .NET 6 version or had changed their API, including the Dataverse client and the Excel library.</li>
   <li><strong>Authentication</strong> moved to <code>Azure.Identity</code> for getting tokens.</li>
-  <li><strong>Structure</strong> got refactored along the way rather than ported line for line. A migration is the one time restructuring is cheap, since you&rsquo;re touching every file anyway.</li>
+  <li><strong>Structure</strong> got refactored along the way rather than ported line for line, since every file was being touched anyway.</li>
 </ul>
 
 <div class="callout">
-  <span class="callout-label">Being straight about this</span>
+  <span class="callout-label">No performance numbers</span>
   <p>
-    I don&rsquo;t have reliable before-and-after numbers for the migration, so I&rsquo;m
-    not going to quote a performance figure. What we definitely got was a supported
-    runtime, current dependencies, and a codebase you could actually add modern .NET
-    libraries to.
+    I don&rsquo;t have reliable before and after numbers for the migration, so I won&rsquo;t
+    quote one. What it did get us was a supported runtime, current dependencies, and a
+    codebase that could take modern .NET libraries.
   </p>
 </div>
 
-<h2>What two and a half years of owning it taught me</h2>
+<h2>After the rebuild</h2>
 <p>
   Most of the commit history after the rebuild isn&rsquo;t new features. It&rsquo;s expiring
   SMTP certificates, approval cases nobody had thought about, a validation rule that turned
   out to be wrong in practice, and logging added because I couldn&rsquo;t answer a question
-  about production without it. That&rsquo;s what software actually costs once it&rsquo;s
-  live.
+  about production without it.
 </p>
 <p>
-  It changed how I write things now. The logging I added in 2025 is there because of
+  The logging I added in 2025 is there because of
   problems in 2023 where I couldn&rsquo;t explain what the system had done from its own
   output. These days I log approval and role decisions from the start.
 </p>
@@ -209,8 +203,8 @@
 
 <div class="wrap">
   <nav class="cs-nav">
-    <a class="btn" href="retailer365.html">&larr; Retailer365</a>
-    <a class="btn btn-primary" href="mri-customisation.html">Next: MRI Customisation &rarr;</a>
+    <a class="btn" href="retailer365.html">&larr; Retailer365 daily sales portal</a>
+    <a class="btn btn-primary" href="mri-customisation.html">Next: MRI customisation &rarr;</a>
   </nav>
 </div>
 

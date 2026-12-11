@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Retailer365 — Daily Sales Submission Portal — Koh Lim Tat</title>
-<meta name="description" content="Modernising a retail daily-sales submission system onto .NET 8 — a Razor Pages portal and a REST API wrapping an existing WCF service.">
+<title>Retailer365 daily sales portal — Koh Lim Tat</title>
+<meta name="description" content="Moving a retail daily sales submission system onto .NET 8: a Razor Pages portal and a REST API wrapped around an existing WCF service.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Koh Lim Tat">
 <meta property="og:title" content="Retailer365 — Daily Sales Submission — Koh Lim Tat">
-<meta property="og:description" content="Modernising a retail daily-sales submission system onto .NET 8 — a Razor Pages portal and a REST API wrapping an existing WCF service.">
+<meta property="og:description" content="Moving a retail daily sales submission system onto .NET 8: a Razor Pages portal and a REST API wrapped around an existing WCF service.">
 <meta property="og:url" content="https://tat1109.github.io/work/retailer365.html">
 <meta property="og:image" content="https://tat1109.github.io/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -41,14 +41,14 @@
 <div class="cs-head">
   <div class="wrap">
     <a class="back" href="../index.html#work">All work</a>
-    <h1>Retailer365 — Daily Sales Submission</h1>
+    <h1>Retailer365 daily sales portal</h1>
     <p class="lede">
       Retail tenants upload their daily sales figures into the property system. This was a
       modernisation job: the existing service kept its business logic, and we rebuilt the
       portal and the API in front of it on .NET 8.
     </p>
     <dl class="cs-meta">
-      <div><dt>Role</dt><dd>Developer &mdash; portal &amp; service integration</dd></div>
+      <div><dt>Role</dt><dd>Developer, portal and WCF integration</dd></div>
       <div><dt>Period</dt><dd>Oct &ndash; Dec 2024</dd></div>
       <div><dt>Stack</dt><dd>.NET 8, Razor Pages, EF Core, Polly</dd></div>
       <div><dt>Team</dt><dd>Two developers</dd></div>
@@ -79,8 +79,8 @@
 </p>
 <p>
   The business logic already sat in a working <strong>WCF service</strong>. There was no
-  need to rewrite it and no good reason to. It wasn&rsquo;t the problem. The problem was
-  the front door.
+  need to rewrite it. What needed replacing was the portal and the way other systems
+  called it.
 </p>
 
 <h2>What was built</h2>
@@ -129,24 +129,23 @@
 
 <h3>The WCF integration layer</h3>
 <p>
-  This was my part. Wrapping an old SOAP service so everything in front of it can use REST
-  means dealing with the mismatch in one place: translating the request and response
-  models, turning faults into sensible HTTP responses, and keeping the WCF awkwardness from
-  leaking up into the portal.
+  This was my part. Wrapping an old SOAP service behind REST meant translating the request
+  and response models, turning SOAP faults into proper HTTP responses, and keeping WCF
+  details out of the portal code.
 </p>
 
 <h3>Portal pages</h3>
 <p>
   Sales submission, bulk upload and the submission status view, plus the login and session
   handling around them. I also fixed a Content-Security-Policy setting that was blocking
-  icon files, which is the sort of thing that only shows up once the policy gets tightened.
+  icon files after the policy was tightened.
 </p>
 
 <h3>The session and auth mismatch</h3>
 <p>
-  Cookie authentication and server-side session expire separately, and that leaves users in
-  a confusing spot: still logged in as far as the app is concerned, but with no session
-  data, so pages fail in ways that make no sense to them. The portal now spots an
+  Cookie authentication and server-side session expire separately. A user could still be
+  logged in as far as the app was concerned but have no session data, and pages would fail
+  with confusing errors. The portal now spots an
   authenticated user with an empty session, signs them out properly, and sends them to
   login with a <code>ReturnUrl</code> so they end up back where they were.
 </p>
@@ -161,10 +160,9 @@
 <div class="callout">
   <span class="callout-label">The judgement call</span>
   <p>
-    On any modernisation there&rsquo;s a temptation to rewrite the legacy service while
-    you&rsquo;re already in there. Wrapping it kept the risk in the new code, got the
-    project out in a quarter, and left the WCF service to be retired later on its own
-    schedule instead of under deadline pressure.
+    It was tempting to rewrite the WCF service while we were in there. Wrapping it kept the
+    risk in the new code, let us finish in a quarter, and means the WCF service can be
+    retired later without a deadline hanging over it.
   </p>
 </div>
 
@@ -186,7 +184,7 @@
 <div class="wrap">
   <nav class="cs-nav">
     <a class="btn" href="payment-transaction-history.html">&larr; Payment &amp; Transaction History</a>
-    <a class="btn btn-primary" href="purchase365.html">Next: Purchase365 &rarr;</a>
+    <a class="btn btn-primary" href="purchase365.html">Next: Purchase365 procurement store &rarr;</a>
   </nav>
 </div>
 

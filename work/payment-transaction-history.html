@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FPS Transaction History &amp; QR Payments — Koh Lim Tat</title>
-<meta name="description" content="Building the transaction-history side of a Hong Kong FPS payment integration, the QR request and history screens, and re-pointing the whole thing at a different payment provider when the client switched.">
+<meta name="description" content="The transaction history side of a Hong Kong FPS payment integration, the QR request and history screens, and reworking both when the client changed payment provider.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Koh Lim Tat">
 <meta property="og:title" content="FPS Transaction History & QR Payments — Koh Lim Tat">
-<meta property="og:description" content="Building the transaction-history side of a Hong Kong FPS payment integration, the QR request and history screens, and re-pointing the whole thing at a different payment provider when the client switched.">
+<meta property="og:description" content="The transaction history side of a Hong Kong FPS payment integration, the QR request and history screens, and reworking both when the client changed payment provider.">
 <meta property="og:url" content="https://tat1109.github.io/work/payment-transaction-history.html">
 <meta property="og:image" content="https://tat1109.github.io/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -48,7 +48,7 @@
       settlement provider, and both sides had to be reworked to suit a very different one.
     </p>
     <dl class="cs-meta">
-      <div><dt>Role</dt><dd>Developer &mdash; transaction side</dd></div>
+      <div><dt>Role</dt><dd>Developer, transaction side</dd></div>
       <div><dt>Period</dt><dd>2024 &ndash; 2025</dd></div>
       <div><dt>Stack</dt><dd>.NET 6, SQL Server, Microsoft Graph</dd></div>
       <div><dt>Domain</dt><dd>FPS &amp; QR payments, Hong Kong</dd></div>
@@ -74,9 +74,8 @@
 <p>
   Hong Kong&rsquo;s <strong>Faster Payment System</strong> lets someone scan a QR code and
   pay instantly. That&rsquo;s useful for a property business collecting from a lot of
-  tenants, but only if the money arriving can be matched back to the right tenant and the
-  right transaction. If you can&rsquo;t reconcile it, an instant payment is just an
-  unexplained deposit.
+  tenants, but only if each payment can be matched back to the right tenant and the right
+  transaction.
 </p>
 
 <h2>What I built</h2>
@@ -96,8 +95,8 @@
 
 <h3>Two user-facing screens</h3>
 <ul>
-  <li><strong>QR code request</strong> — lets a user raise a request to the payment provider to generate a payment QR code for a transaction.</li>
-  <li><strong>Transaction history</strong> — lets a user look up and download the transaction history returned from the provider, so finance can check settlement themselves instead of raising a ticket.</li>
+  <li><strong>QR code request:</strong> lets a user raise a request to the payment provider to generate a payment QR code for a transaction.</li>
+  <li><strong>Transaction history:</strong> lets a user look up and download the transaction history returned from the provider, so finance can check settlement themselves instead of raising a ticket.</li>
 </ul>
 
 <figure>
@@ -147,8 +146,7 @@
 <h2>The provider change</h2>
 <p>
   Partway through, the client decided to stop using the original FPS provider and settle
-  through <strong>a major international bank</strong> instead. That was a business
-  decision, and the code had to accommodate it.
+  through <strong>a major international bank</strong> instead.
 </p>
 <p>
   The two providers work nothing alike. One is a REST API you call and get an answer from.
@@ -171,10 +169,9 @@
 <h3>Why files only get archived on success</h3>
 <p>
   With the file-based provider, settlement files only move from the processing folder to
-  the archive folder once they&rsquo;ve been handled properly. If the service crashes
-  mid-run the file stays put and gets picked up next cycle, and a file that&rsquo;s already
-  been processed can&rsquo;t be counted twice. With payments that matters more than speed.
-  Counting money twice is the kind of mistake nobody forgets.
+  the archive folder once they&rsquo;ve been handled. If the service crashes mid-run, the
+  file stays where it is and gets picked up next cycle, and a file that&rsquo;s already been
+  processed can&rsquo;t be counted twice. For payments I cared more about that than speed.
 </p>
 
 <h2>Results</h2>
@@ -187,10 +184,9 @@
 
 <h2>What I took from it</h2>
 <p>
-  The first version was written against one provider because there was only one. The
-  change taught me not to treat that as permanent. Now I&rsquo;d keep the settlement source
-  behind a boundary from the start, even when there&rsquo;s only one of them, because
-  who&rsquo;s on the other end isn&rsquo;t really my decision.
+  The first version was written against one provider because there was only one. Now
+  I&rsquo;d put the settlement source behind an interface from the start, even with a
+  single provider, because the client can change it.
 </p>
 
 <p class="note">
@@ -204,7 +200,7 @@
 <div class="wrap">
   <nav class="cs-nav">
     <a class="btn" href="document-generation.html">&larr; Document Generation Service</a>
-    <a class="btn btn-primary" href="retailer365.html">Next: Retailer365 &rarr;</a>
+    <a class="btn btn-primary" href="retailer365.html">Next: Retailer365 daily sales portal &rarr;</a>
   </nav>
 </div>
 

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Document Generation Service — Koh Lim Tat</title>
-<meta name="description" content="Replacing a property platform's built-in report engine with a .NET 6 mail-merge document service, and fixing the 10x performance regression that came with it.">
+<meta name="description" content="Moving reports off a property platform's built-in engine into a .NET 6 mail-merge service, and fixing the report that got ten times slower in the move.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Koh Lim Tat">
 <meta property="og:title" content="Document Generation Service — Koh Lim Tat">
-<meta property="og:description" content="Replacing a property platform's built-in report engine with a .NET 6 mail-merge document service, and fixing the 10x performance regression that came with it.">
+<meta property="og:description" content="Moving reports off a property platform's built-in engine into a .NET 6 mail-merge service, and fixing the report that got ten times slower in the move.">
 <meta property="og:url" content="https://tat1109.github.io/work/document-generation.html">
 <meta property="og:image" content="https://tat1109.github.io/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -45,7 +45,7 @@
     <p class="lede">
       We moved reporting off the property platform&rsquo;s built-in engine and onto a .NET 6
       service that merges data into Word templates. It worked, but one report came out ten
-      times slower, and working out why took me somewhere I didn&rsquo;t expect.
+      times slower, and the cause wasn&rsquo;t in the new service.
     </p>
     <dl class="cs-meta">
       <div><dt>Role</dt><dd>Sole developer</dd></div>
@@ -62,9 +62,9 @@
 <h2>The problem</h2>
 <p>
   Operational reporting ran through the reporting engine built into the property
-  management platform. It worked, but it limited us. Layouts could only do what the vendor
-  tool allowed, finance wanted documents in Word and PDF, and any layout change meant
-  going into the vendor&rsquo;s designer instead of into source control.
+  management platform. Layouts could only do what the vendor tool allowed, finance wanted
+  documents in Word and PDF, and changing a layout meant editing it in the vendor&rsquo;s
+  designer instead of in source control.
 </p>
 <p>
   So the plan was to move document generation into our own service: templates written in
@@ -125,35 +125,33 @@
 <p>
   To make sure the migrated reports gave the same figures as the originals, I reused the
   existing report definitions as they were, including the SQL functions the original
-  report designer depended on. For correctness that was the right call, and it worked. The
-  output matched.
+  report designer depended on. The output matched.
 </p>
 <p>
-  For performance it was a different story. Reports that had been fine in the vendor engine
-  were now much slower through our service, and the worst one took
-  <strong>over ten minutes</strong>. At that point users assume the system has frozen.
+  The speed didn&rsquo;t. Reports that had been fine in the vendor engine were much slower
+  through our service, and the worst one took <strong>over ten minutes</strong>. Users
+  thought the system had frozen.
 </p>
 
 <div class="callout">
   <span class="callout-label">Where I could have gone wrong</span>
   <p>
-    The obvious explanation was that the new service was to blame. New libraries, new
-    hosting model, new I/O path. All reasonable suspects, and none of them was the cause.
+    The obvious guess was the new service: new libraries, a new hosting model, a new I/O
+    path. None of them was the cause.
   </p>
 </div>
 
 <h2>Finding the real cause</h2>
 <p>
-  Instead of guessing at the application layer, I took the query into SQL Server and read
-  the <strong>execution plan</strong>. The cost wasn&rsquo;t in rendering the document, or
-  in the service, or in moving data around. Nearly all of it sat in a
+  I took the query into SQL Server and read the <strong>execution plan</strong>. The cost
+  wasn&rsquo;t in rendering the document or in the service. Nearly all of it sat in a
   <strong>subquery</strong> that came from the original report definition. It was being
   evaluated far more often than the plan could cope with, because the new execution path
   was feeding it a lot more rows than before.
 </p>
 <p>
-  In other words the service wasn&rsquo;t slow. It had removed something that happened to
-  be keeping a bad query small.
+  So the service itself wasn&rsquo;t slow. The old engine had been keeping that query&rsquo;s
+  input small, and the new path didn&rsquo;t.
 </p>
 
 <h3>The fix</h3>
@@ -166,10 +164,9 @@
 <div class="callout">
   <span class="callout-label">Worth noting</span>
   <p>
-    <strong>I didn&rsquo;t add an index.</strong> That would have been the quick reflex,
-    but it would only have hidden the problem, and it would have added write cost and
-    maintenance to a shared production database for good. The query was the thing that was
-    wrong, so that&rsquo;s what I fixed.
+    <strong>I didn&rsquo;t add an index.</strong> It would have hidden the problem and added
+    write cost to a shared production database permanently. The query was what was wrong,
+    so I fixed the query.
   </p>
 </div>
 
@@ -183,9 +180,9 @@
 
 <h2>What I took from it</h2>
 <p>
-  I still think reusing the old query logic was the right decision. It made correctness
-  something I could actually verify. What I got wrong was assuming that logic which runs
-  fine in one context will run fine in another. Now, when I migrate something, I profile
+  I still think reusing the old query logic was right, because it let me check the output
+  against the original reports. What I got wrong was assuming a query that ran fine in one
+  place would run fine in another. Now, when I migrate something, I profile
   the SQL I&rsquo;m bringing across rather than trusting it because it used to work.
 </p>
 <p class="note">

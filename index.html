@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Koh Lim Tat — Software Engineer</title>
-<meta name="description" content="Software engineer with 5+ years building business systems: payments, inventory management, automation, and data optimization. Full-stack experience from requirements to production support.">
+<meta name="description" content="Backend developer in C#, .NET and SQL Server. Five years of payment integrations, legacy rewrites, report services and query tuning for property, retail and logistics companies.">
 <meta name="author" content="Koh Lim Tat">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Koh Lim Tat">
 <meta property="og:title" content="Koh Lim Tat — Software Engineer">
-<meta property="og:description" content="Software engineer with 5+ years building business systems for property, retail, and logistics companies across Southeast Asia.">
+<meta property="og:description" content="Backend developer in C#, .NET and SQL Server. Case studies from five years of work for property, retail and logistics companies.">
 <meta property="og:url" content="https://tat1109.github.io/">
 <meta property="og:image" content="https://tat1109.github.io/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Koh Lim Tat, Software Engineer. Building systems that power operations.">
+<meta property="og:image:alt" content="Koh Lim Tat, Backend Software Engineer. C#, .NET, ASP.NET Core, SQL Server.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="css/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9881;</text></svg>">
@@ -45,11 +45,12 @@
 <div class="hero">
   <div class="wrap">
     <span class="eyebrow"><span class="dot"></span> Open to opportunities &middot; Singapore or remote</span>
-    <h1>Hi, I&rsquo;m Koh Lim Tat.<br>Backend engineer with 5+ years building business systems.</h1>
+    <h1>Koh Lim Tat<br>Backend developer, C# / .NET and SQL Server</h1>
     <p class="lede">
-      I build the systems that power operations: <strong>payment processing</strong>, <strong>inventory management</strong>,
-      <strong>document automation</strong>, and <strong>data optimization</strong>. I&rsquo;ve worked with property, retail, and logistics companies across Southeast Asia.
-      I enjoy solving problems that seem slow or broken, and I&rsquo;m comfortable learning new domains quickly.
+      I&rsquo;ve spent five years writing the back office side of property, retail and
+      logistics software: payment integrations, report generation, approval workflows and
+      a fair amount of SQL Server tuning. Right now I work on a warehouse management
+      system in Singapore.
     </p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="#work">See my work</a>
@@ -81,13 +82,13 @@
     <div class="about-grid">
       <div class="reveal">
         <p>
-          I&rsquo;m a Computer Science graduate who started as a full stack developer and gradually specialized in backend systems. Over five years, I&rsquo;ve built production systems for property, retail, and logistics companies across Southeast Asia.
+          I studied Computer Science at MMU, started out doing full stack work, and moved into backend work over time. Most of my work has been for property, retail and logistics companies.
         </p>
         <p>
-          I usually work as the sole developer on projects, which means I handle everything: understanding requirements, building the system, and supporting it once it&rsquo;s in use. That end-to-end ownership teaches you a lot. I enjoy debugging complex issues and figuring out why systems are slow or broken.
+          On most projects I&rsquo;ve been the only developer, so I take the requirements, write the code and answer the support calls after go-live. The part I enjoy most is working out why something is slow or wrong.
         </p>
         <p>
-          I&rsquo;m currently at Happy System working on warehouse management systems. I&rsquo;m new to this domain, and I&rsquo;m using it as an opportunity to get better at reading existing code and learning unfamiliar systems quickly.
+          I&rsquo;m now at Happy System working on a warehouse management system. Warehousing is new to me, so a lot of my time goes into reading code I didn&rsquo;t write.
         </p>
       </div>
 
@@ -102,7 +103,7 @@
         <ul class="about-list">
           <li>Open to roles in <strong>Singapore</strong></li>
           <li>Open to <strong>remote</strong> work</li>
-          <li>Currently employed &mdash; notice period applies</li>
+          <li>Currently employed, with a notice period</li>
         </ul>
       </aside>
     </div>
@@ -116,10 +117,11 @@
       <span class="kicker">Selected work</span>
       <h2>Projects I&rsquo;ve built and modernised</h2>
       <p>
-        A selection of projects showing what I can do. Some were built from scratch, others were modernizing existing systems. Each case study explains the problem, the approach, and the results.
+        Some of these I built from scratch, others were rewrites of systems that already
+        existed. Each write-up says which parts were mine.
       </p>
       <p>
-        The first is publicly available on GitHub. The others are from private employers, so I&rsquo;ve anonymized client names while keeping the technical details clear.
+        The first one is on GitHub. The rest were for employers, so client names are left out.
       </p>
     </div>
 
@@ -127,12 +129,11 @@
 
       <a class="card reveal" href="work/invoice-ocr.html">
         <span class="card-flag">Public code</span>
-        <h3>InvoiceOcr — Dependency-Free Invoice Reader</h3>
+        <h3>InvoiceOcr: invoice reader with no dependencies</h3>
         <p>
           A C# library that reads invoices straight out of PDF, Excel and CSV, with a
-          from-scratch OCR fallback for scans. No NuGet packages at all &mdash; the PDF
-          parser and the <code>.xlsx</code> reader are written against the base class
-          library.
+          from-scratch OCR fallback for scans. It uses no NuGet packages. The PDF parser and
+          the <code>.xlsx</code> reader are written against the base class library.
         </p>
         <div class="metric">120 PDFs read with every subtotal + tax = total check passing</div>
         <div class="tags">
@@ -178,9 +179,11 @@
 
       <a class="card reveal" href="work/retailer365.html">
         <span class="card-flag">Modernisation</span>
-        <h3>Daily Sales Portal — Modernization Project</h3>
+        <h3>Retailer365: daily sales portal</h3>
         <p>
-          A retail tenant portal for uploading daily sales to a property system needed modernizing. I rebuilt the portal and API on .NET 8 and wrapped the existing legacy service instead of rewriting it.
+          Retail tenants upload their daily sales through this portal. We rebuilt the portal
+          and API on .NET 8 and kept the old WCF service behind a REST wrapper instead of
+          rewriting it.
         </p>
         <div class="metric">Legacy SOAP service wrapped as REST, delivered in a quarter</div>
         <div class="tags">
@@ -193,11 +196,12 @@
 
       <a class="card reveal" href="work/purchase365.html">
         <span class="card-flag">Modernisation</span>
-        <h3>Internal Procurement Platform — E-Commerce Project</h3>
+        <h3>Purchase365: internal procurement store</h3>
         <p>
-          An internal staff marketplace for ordering work supplies with multi-level approvals. I rebuilt it on .NET 6 and maintained it in production for two and a half years.
+          Staff order work supplies here, and each order goes through approvals. I moved it
+          from .NET Framework to .NET 6 and looked after it in production for two and a half years.
         </p>
-        <div class="metric">Storefront, cart, and approval workflow. 56 of 64 commits</div>
+        <div class="metric">Storefront, cart and approval workflow. 56 of 64 commits</div>
         <div class="tags">
           <span class="tag">.NET 6</span><span class="tag">E-commerce</span>
           <span class="tag">Approval workflow</span><span class="tag">EF Core</span>
@@ -255,22 +259,22 @@
         <h3>Software Engineer</h3>
         <div class="tl-where">Happy System Pte. Ltd. &middot; Singapore</div>
         <ul>
-          <li>Supporting and modernising a warehouse management system, balancing keeping the current system running while building its modern replacement.</li>
-          <li>Building Python automation tools to convert and format data from various sources into standardized formats, reducing manual processing work.</li>
-          <li>Managing hardware integration alongside the software side, since a warehouse system is only as good as the equipment on the floor.</li>
-          <li>Using AI tools day to day: code writing and review, exploring unfamiliar codebases, and documentation. It significantly speeds up productivity when learning new domains.</li>
+          <li>Keep the current warehouse management system running while building its replacement.</li>
+          <li>Write Python scripts that convert data from different sources into the formats our systems expect, which used to be done by hand.</li>
+          <li>Look after the warehouse hardware that talks to the system, as well as the software.</li>
+          <li>Use AI coding tools daily for writing and reviewing code, finding my way around unfamiliar codebases, and documentation.</li>
         </ul>
       </div>
 
       <div class="tl-item reveal">
         <div class="tl-when">Oct 2025 — Jun 2026</div>
-        <h3>Learning &amp; Development</h3>
+        <h3>Career break</h3>
         <div class="tl-where">Malaysia</div>
         <ul>
-          <li>Took time for personal commitments while actively learning emerging technologies.</li>
-          <li>Completed SQL optimization and data architecture training to deepen database expertise.</li>
-          <li>Explored AI and large language models (LLMs) to understand current and future development workflows.</li>
-          <li>Practiced algorithmic problem-solving on Leetcode to stay sharp on computer science fundamentals.</li>
+          <li>Time off for personal commitments.</li>
+          <li>Did training in SQL optimisation and data architecture.</li>
+          <li>Learned how to work with AI and LLM tools in day-to-day development.</li>
+          <li>Kept practising algorithm problems on LeetCode.</li>
         </ul>
       </div>
 
@@ -280,11 +284,11 @@
         <div class="tl-where">iRealz Pte. Ltd. &middot; Singapore</div>
         <ul>
           <li>Built the transaction history side of a Hong Kong FPS payment integration, along with the QR request and transaction history screens. When the client moved to a different settlement provider, I reworked both the payment and transaction functions in AIMS.</li>
-          <li>Moved the property platform&rsquo;s reporting into a purpose-built .NET 6 service using Word mail-merge templates.</li>
+          <li>Moved the property platform&rsquo;s reporting into a .NET 6 service that fills Word mail-merge templates.</li>
           <li>Tracked down a bad SQL Server regression through the execution plan and rewrote the query behind it. The worst report went from over ten minutes to under one, with no new indexes.</li>
-          <li>Automated invoicing and billing tied to QR payment codes, which took a lot of repetitive work off the finance team.</li>
+          <li>Automated invoicing and billing tied to QR payment codes, which the finance team used to do by hand.</li>
           <li>Customised MRI Property Management with web screens and 10+ operational reports.</li>
-          <li>Built Power BI reporting over MRI data — 10+ charts with DAX measures.</li>
+          <li>Built Power BI reports over MRI data: 10+ charts with DAX measures.</li>
           <li>Rebuilt an internal procurement platform with a multi-level approval workflow from .NET Framework onto .NET 6, then maintained it in production for two and a half years.</li>
           <li>Modernised a daily sales submission portal onto .NET 8, building the WCF service integration layer and the user-facing portal.</li>
           <li>Maintained WPF desktop applications used in daily operations.</li>
@@ -296,8 +300,8 @@
         <h3>Full Stack Developer</h3>
         <div class="tl-where">KT Software Development &middot; Malaysia</div>
         <ul>
-          <li>Tuned SQL Server queries with indexing and restructuring, which made a noticeable difference on the busier systems.</li>
-          <li>Built REST APIs with token-based authentication so internal systems could talk to each other.</li>
+          <li>Tuned SQL Server queries on the busier systems, mostly through indexing and rewriting queries.</li>
+          <li>Built REST APIs with token-based authentication between internal systems.</li>
           <li>Developed CRM modules covering transaction tracking, reporting and role-based access control.</li>
           <li>Built responsive web interfaces with HTML, CSS, JavaScript and Bootstrap.</li>
         </ul>
@@ -317,13 +321,13 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="kicker">Skills</span>
-      <h2>What I know and what I use</h2>
-      <p>Listed by real experience, not keyword relevance. I&rsquo;ve spent significant time with each of these tools and technologies.</p>
+      <h2>Skills</h2>
+      <p>Only things I&rsquo;ve used at work or in the projects above.</p>
     </div>
 
     <div class="skills">
       <div class="skill-group reveal">
-        <h3>Core — daily, in production</h3>
+        <h3>Core (daily, in production)</h3>
         <div class="tags">
           <span class="tag">C#</span><span class="tag">.NET 6 / 8</span><span class="tag">ASP.NET Core</span>
           <span class="tag">SQL Server</span><span class="tag">T-SQL</span><span class="tag">REST APIs</span>
@@ -355,61 +359,21 @@
           <span class="tag">Telerik Documents</span><span class="tag">Git / GitLab</span>
           <span class="tag">CI/CD</span><span class="tag">NLog</span>
           <span class="tag">Polly</span><span class="tag">WPF</span>
+          <span class="tag">AI coding assistants</span>
         </div>
       </div>
       <div class="skill-group reveal">
-        <h3>AI-assisted development</h3>
+        <h3>Other languages</h3>
         <div class="tags">
-          <span class="tag">Coding assistants</span><span class="tag">Code review support</span>
-          <span class="tag">Codebase exploration</span><span class="tag">Documentation drafting</span>
+          <span class="tag">Python</span><span class="tag">JavaScript</span>
+          <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Bootstrap</span>
         </div>
       </div>
       <div class="skill-group reveal">
-        <h3>Scripting &amp; automation</h3>
+        <h3>Spoken</h3>
         <div class="tags">
-          <span class="tag">Python</span><span class="tag">Data processing</span>
-          <span class="tag">File conversion</span><span class="tag">Automation scripts</span>
-        </div>
-      </div>
-      <div class="skill-group reveal">
-        <h3>Web &amp; languages</h3>
-        <div class="tags">
-          <span class="tag">JavaScript</span><span class="tag">HTML</span>
-          <span class="tag">CSS</span><span class="tag">Bootstrap</span>
           <span class="tag">English</span><span class="tag">Chinese</span><span class="tag">Malay</span>
         </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ APPROACH ============ -->
-<section id="approach">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="kicker">How I work</span>
-      <h2>My approach to projects</h2>
-      <p>
-        Running projects solo as the only developer teaches you to handle both the technical and non-technical sides well. These are the habits I&rsquo;ve kept.
-      </p>
-    </div>
-
-    <div class="approach">
-      <div class="approach-item reveal">
-        <h3>Plan before coding</h3>
-        <p>I discuss requirements and approach with the team before starting. Problems caught early cost nothing to fix.</p>
-      </div>
-      <div class="approach-item reveal">
-        <h3>Communicate risks early</h3>
-        <p>If something might delay delivery, the team knows about it immediately while there&rsquo;s time to adapt.</p>
-      </div>
-      <div class="approach-item reveal">
-        <h3>Support after launch</h3>
-        <p>I stay involved after go-live to support users and fix issues. The real problems surface in those first few weeks.</p>
-      </div>
-      <div class="approach-item reveal">
-        <h3>Investigate, don&rsquo;t guess</h3>
-        <p>Performance issues rarely have obvious causes. I dig into the data and execution plans to find the real problem.</p>
       </div>
     </div>
   </div>
@@ -420,9 +384,9 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="kicker">Contact</span>
-      <h2>Let&rsquo;s talk</h2>
+      <h2>Contact</h2>
       <p>
-        I&rsquo;m looking for backend software roles in Singapore or remote. I&rsquo;m based in Malaysia with three years of experience working with Singapore teams, so I understand the timezone and culture. Feel free to reach out about opportunities that interest you.
+        I&rsquo;m looking for backend roles in Singapore or remote.
       </p>
     </div>
 
@@ -452,7 +416,7 @@
 <footer class="foot">
   <div class="wrap foot-in">
     <span>&copy; <span data-year>2026</span> Koh Lim Tat</span>
-    <span>Built with plain HTML, CSS and JavaScript. No framework, no build step.</span>
+    <span>Plain HTML, CSS and JavaScript.</span>
   </div>
 </footer>
 

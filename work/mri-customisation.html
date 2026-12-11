@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MRI Property Management Customisation — Koh Lim Tat</title>
-<meta name="description" content="Custom web screens and 10+ operational reports built on top of MRI Property Management, extending commercial software without forking it.">
+<meta name="description" content="Custom web screens and 10+ operational reports built on MRI Property Management through its supported extension points.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Koh Lim Tat">
 <meta property="og:title" content="MRI Property Management Customisation — Koh Lim Tat">
-<meta property="og:description" content="Custom web screens and 10+ operational reports built on top of MRI Property Management, extending commercial software without forking it.">
+<meta property="og:description" content="Custom web screens and 10+ operational reports built on MRI Property Management through its supported extension points.">
 <meta property="og:url" content="https://tat1109.github.io/work/mri-customisation.html">
 <meta property="og:image" content="https://tat1109.github.io/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -62,9 +62,8 @@
 <h2>Context</h2>
 <p>
   <strong>MRI Property Management</strong> is commercial software covering leasing, tenancy
-  and property accounting. It covers a lot, but like most software of its kind it stops
-  just short of what any particular client needs. Property managers wanted screens built
-  around the way they actually work, and finance wanted reports the standard set
+  and property accounting. Out of the box it didn&rsquo;t cover everything this client
+  needed. Property managers wanted screens built around the way they work, and finance wanted reports the standard set
   didn&rsquo;t produce.
 </p>
 
@@ -73,37 +72,32 @@
 <h3>Custom web screens</h3>
 <p>
   MRI lets you add your own pages rather than only using the ones it ships with. The work
-  went like this: take the requirement, create a new screen, then lay it out with the
-  controls the platform provides — text boxes for the fields being captured, tables for
-  the records being listed, and so on — and bind them to the right data.
+  went like this: take the requirement, create a new screen, lay it out with the controls
+  the platform provides (text boxes for fields, tables for lists of records), and bind them
+  to the right data.
 </p>
 <p>
-  It&rsquo;s less about writing a lot of code and more about understanding the requirement
-  properly and knowing the platform well enough to express it. Get the data binding wrong
-  and the screen looks fine while showing the wrong thing, which is the failure mode worth
-  worrying about.
+  There isn&rsquo;t much code involved. Most of the work is getting the requirement right
+  and knowing the platform. If the data binding is wrong, the screen still looks fine but
+  shows the wrong records.
 </p>
 
 <h3>More than ten reports</h3>
 <p>
   Reports over lease, tenancy and financial data, used day to day. Report definitions on
-  this platform can call SQL functions directly, which makes them capable but also means a
-  report is real software with real performance behaviour. That turned out to matter a lot
-  later on.
+  this platform can call SQL functions directly, so a slow function makes a slow report.
+  That mattered later.
 </p>
 
 <h2>Working inside someone else&rsquo;s platform</h2>
 <p>
-  With vendor software there&rsquo;s one rule that matters more than the rest: whatever you
-  build has to survive the vendor&rsquo;s next release. Change the platform&rsquo;s own
-  objects and you&rsquo;ve created a permanent upgrade problem. Every patch turns into a
-  merge, and eventually the client gets stuck on an old version because upgrading costs
-  too much.
+  Whatever we built had to survive the vendor&rsquo;s next release. Changing the
+  platform&rsquo;s own objects would turn every patch into a merge, and eventually the
+  client would get stuck on an old version.
 </p>
 <p>
-  So you extend through what&rsquo;s supported: adding your own screens, defining your own
-  reports, reading from the data layer. Editing a core object is convenient once and
-  expensive forever.
+  So everything went through what the vendor supports: our own screens, our own reports,
+  and reads from the data layer.
 </p>
 
 <h2>Where this led</h2>
@@ -119,10 +113,9 @@
 <div class="callout">
   <span class="callout-label">Why I&rsquo;ve included it</span>
   <p>
-    Customising a platform is a different skill from starting something new. You have to
-    read somebody else&rsquo;s data model correctly, respect boundaries you didn&rsquo;t
-    choose, and still solve the user&rsquo;s problem. A lot of enterprise work looks more
-    like this than like an empty repository.
+    A lot of enterprise work is customising a platform someone else built rather than
+    starting from an empty repository. This is what that looks like: learning another
+    company&rsquo;s data model and working inside its limits.
   </p>
 </div>
 
@@ -146,7 +139,7 @@
 <div class="wrap">
   <nav class="cs-nav">
     <a class="btn" href="purchase365.html">&larr; Purchase365</a>
-    <a class="btn btn-primary" href="power-bi-reporting.html">Next: Power BI Reporting &rarr;</a>
+    <a class="btn btn-primary" href="power-bi-reporting.html">Next: Power BI reporting &rarr;</a>
   </nav>
 </div>
 
