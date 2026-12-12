@@ -44,8 +44,8 @@
     <h1>Document Generation Service</h1>
     <p class="lede">
       Replaced the property platform&rsquo;s built-in reporting engine with a .NET 6 service that
-      merges data into Word templates and renders PDFs. One migrated report ran ten times slower,
-      and I fixed it by rewriting the query.
+      merges data into Word templates and renders PDFs. One migrated report ran ten times slower
+      until the query was rewritten.
     </p>
     <dl class="cs-meta">
       <div><dt>Role</dt><dd>Sole developer</dd></div>
@@ -71,7 +71,7 @@
   already relied on.
 </p>
 
-<h2>What I built</h2>
+<h2>The service</h2>
 <p>
   A .NET 6 <strong>Windows Service</strong> (hosted with
   <code>Microsoft.Extensions.Hosting.WindowsServices</code>) that polls for queued document
@@ -121,25 +121,25 @@
 
 <h2>The slow report</h2>
 <p>
-  To keep the figures identical, I reused the existing report definitions as they were, including
+  To keep the figures identical, the existing report definitions came across as they were, including
   the SQL functions the original report designer called. The output matched, but several reports
   were much slower through the new service. The worst took <strong>over ten minutes</strong>.
 </p>
 <p>
-  The new service, libraries and hosting were the first suspects, so I checked the query on its
-  own in SQL Server and read the <strong>execution plan</strong>. Almost all of the cost was in a
+  The new service, libraries and hosting were the first suspects, so the next step was to run the query
+  on its own in SQL Server and read the <strong>execution plan</strong>. Almost all of the cost was in a
   correlated <strong>subquery</strong> from the original report definition. The new execution
   path passed it far more rows than the vendor engine had, and it was evaluated once per row.
 </p>
 
 <h2>The fix</h2>
 <p>
-  I rewrote the query to get the same result without the subquery, so the work is done once over
-  the set instead of once per row. Before release I compared the output with the original report
-  to confirm it was identical.
+  The rewritten query gets the same result without the subquery, so the work is done once over
+  the set instead of once per row. Before release, its output was compared with the original report
+  and matched.
 </p>
 <p>
-  I did not add an index. The query was the problem, and an index on a shared production database
+  No index was added. The query was the problem, and an index on a shared production database
   would have added write cost and maintenance without fixing it.
 </p>
 
@@ -151,11 +151,11 @@
   <li><b>Templates in Git</b><span>Layout changes are now normal code changes</span></li>
 </ul>
 
-<h2>What I do differently now</h2>
+<h2>Lessons</h2>
 <p>
-  Reusing the old query logic was still the right choice, because it let me verify the numbers.
-  The mistake was assuming SQL that ran fine in one context would run fine in another. When I
-  migrate reports now, I check the execution plans of the queries I bring across before release.
+  Reusing the old query logic was still the right choice, because it made the numbers easy to verify.
+  The mistake was assuming SQL that ran fine in one context would run fine in another. Execution
+  plans of any query carried into a migration now get checked before release.
 </p>
 <p class="note">
   Client and property names are withheld. No source code or proprietary schema is shown.

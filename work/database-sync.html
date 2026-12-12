@@ -45,7 +45,7 @@
     <p class="lede">
       A C# console app that copies container and inventory data from an on-premises SQL
       Server into a SQL Server database on AWS RDS. It runs one way, compares the two sides
-      row by row, and writes only what changed. My work was getting it safe to run on a
+      row by row, and writes only what changed. The work here: making it safe to run on a
       schedule, adding a rule for finished containers, and deciding how it should scale.
     </p>
     <dl class="cs-meta">
@@ -101,7 +101,7 @@
 
 <h2>Bugs found before it went on a schedule</h2>
 <p>
-  Before letting it run unattended I put it through a full code review. Three problems would
+  Before it ran unattended, it got a full code review. Three problems would
   each have rolled back a whole table&rsquo;s sync on the first run that hit them:
 </p>
 <ul>
@@ -111,7 +111,7 @@
 </ul>
 <p>
   None of these are interesting on their own. The point is that a scheduled job has nobody
-  watching it, so I would rather find them by reading than by checking the cloud copy a
+  watching it, so reading the code is a cheaper place to find them than the cloud copy a
   week later.
 </p>
 
@@ -130,10 +130,10 @@
   a finished container is still copied once and then left as it is.
 </p>
 
-<h2>The faster design I dropped</h2>
+<h2>The faster design, dropped</h2>
 <p>
   The sync compares every row on every run, so its run time grows with the size of the
-  tables. I looked at making it incremental without adding any table or column: ask the
+  tables. One option was making it incremental without adding any table or column: ask the
   cloud copy for the newest modified time it already has, and only read source rows newer
   than that.
 </p>
@@ -147,7 +147,7 @@
 </p>
 
 <div class="callout">
-  <span class="callout-label">What I chose instead</span>
+  <span class="callout-label">Chosen instead</span>
   <p>
     A full comparison, run outside office hours. It doesn&rsquo;t compete with users for
     locks, and its behaviour is easy to explain. The cost is that run time keeps growing
@@ -164,20 +164,20 @@
   <li><b>0 schema changes</b><span>No new tables or columns on either database</span></li>
 </ul>
 
-<h2>What I took from it</h2>
+<h2>Lessons</h2>
 <p>
-  The incremental version would have been faster and wrong in two places, and I only found
-  them by following one specific edit through every table. For a background job that
-  nobody watches, I would rather ship the version I can explain in a sentence.
+  The incremental version would have been faster and wrong in two places, and both only showed
+  up by following one specific edit through every table. For a background job that nobody
+  watches, the version that can be explained in a sentence is the one to ship.
 </p>
 <p>
-  I used an AI assistant for the first pass of the code review and to argue through the
+  An AI assistant did the first pass of the code review and helped argue through the
   incremental design. The decisions about what to fix, where the freeze rule goes and which
   design to keep were mine.
 </p>
 
 <p class="note">
-  Table names, server details and code from my employer are left out.
+  Table names, server details and employer code are left out.
 </p>
 
 </article>

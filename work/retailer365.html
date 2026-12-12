@@ -58,10 +58,10 @@
 <div class="wrap">
 <article class="cs-body">
 
-<h2>My part</h2>
+<h2>Scope</h2>
 <p>
-  Retailer365 already existed. Two of us worked on moving it to .NET 8. I built the WCF service
-  integration layer and the portal pages. My colleague handled the security header and
+  Retailer365 already existed, and two developers moved it to .NET 8. My share was the WCF service
+  integration layer and the portal pages. A colleague handled the security header and
   antiforgery configuration and built another component of the suite that isn&rsquo;t covered here.
 </p>
 
@@ -113,7 +113,7 @@
 <figcaption>The new API sits between the portal and the existing WCF service, which was left unchanged.</figcaption>
 </figure>
 
-<h2>What I worked on</h2>
+<h2>The work</h2>
 <h3>WCF integration layer</h3>
 <p>
   Translating request and response models between SOAP and REST, mapping WCF faults to HTTP
@@ -122,8 +122,8 @@
 
 <h3>Portal pages</h3>
 <p>
-  Sales submission, bulk upload and submission status, plus login and session handling. I also
-  fixed a Content-Security-Policy setting that blocked icon files after the policy was tightened.
+  Sales submission, bulk upload and submission status, plus login and session handling, and a fix
+  for a Content-Security-Policy setting that blocked icon files after the policy was tightened.
 </p>
 
 <h3>Session and authentication</h3>
@@ -139,10 +139,10 @@
   failure downstream is retried instead of failing a tenant&rsquo;s submission.
 </p>
 
-<h2>Why we wrapped the service</h2>
+<h2>Why wrap the service</h2>
 <p>
-  Rewriting the WCF service would have added risk to a part that already worked. Wrapping it let
-  us deliver in one quarter, and the service can be replaced later on its own schedule.
+  Rewriting the WCF service would have added risk to a part that already worked. Wrapping it meant
+  delivery in one quarter, and the service can be replaced later on its own schedule.
 </p>
 
 <h2>Results</h2>

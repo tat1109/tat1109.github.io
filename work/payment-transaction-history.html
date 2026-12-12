@@ -43,9 +43,8 @@
     <a class="back" href="../index.html#work">All work</a>
     <h1>FPS Transaction History &amp; QR Payments</h1>
     <p class="lede">
-      I built the transaction history side of a Hong Kong Faster Payment System (FPS) integration
-      and the two screens users work with. When the client changed settlement provider, I reworked
-      the payment and transaction functions for the new one.
+      The transaction history side of a Hong Kong Faster Payment System (FPS) integration and the
+      two screens users work with, later reworked for a new settlement provider.
     </p>
     <dl class="cs-meta">
       <div><dt>Role</dt><dd>Developer, transaction side</dd></div>
@@ -59,11 +58,11 @@
 <div class="wrap">
 <article class="cs-body">
 
-<h2>My part</h2>
+<h2>Scope</h2>
 <p>
-  My manager built the payment API integration with the FPS provider. I built the transaction
-  side: history retrieval, reconciliation, and the two user screens. During the provider change I
-  worked on both the payment and transaction sides. I was not the project lead.
+  The payment API integration with the FPS provider was built by my manager, who also led the
+  project. My share was the transaction side: history retrieval, reconciliation, and the two user
+  screens. The provider change covered both the payment and transaction sides.
 </p>
 
 <h2>Background</h2>
@@ -73,7 +72,7 @@
   reconciliation was the main requirement.
 </p>
 
-<h2>What I built</h2>
+<h2>The build</h2>
 <h3>Transaction history retrieval</h3>
 <p>
   A .NET 6 <code>BackgroundService</code>, deployed as a Windows Service, that runs on a
@@ -142,7 +141,7 @@
   different timing for when data is available.
 </p>
 <p>
-  I reworked the payment and transaction functions, and their screens in AIMS, for the new
+  The payment and transaction functions, and their screens in AIMS, were reworked for the new
   provider. The provider is now a configuration value read at startup instead of an assumption
   spread through the code, so a future change is not a rewrite.
 </p>
@@ -160,10 +159,10 @@
   <li><b>Mismatches reported</b><span>Unmatched records are reported each cycle, not skipped</span></li>
 </ul>
 
-<h2>What I do differently now</h2>
+<h2>Lessons</h2>
 <p>
-  The first version was written for one provider because there was only one. I now put the
-  settlement source behind an interface from the start, even when there is only one provider.
+  The first version was written for one provider because there was only one. A settlement source
+  now goes behind an interface from the start, even when there is only one provider.
 </p>
 <p class="note">
   Bank, gateway and client names are withheld. No source code, credentials, endpoints or schema are shown.

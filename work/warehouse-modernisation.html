@@ -44,8 +44,8 @@
     <h1>Warehouse system rewrite</h1>
     <p class="lede">
       Moving a WinForms warehouse management system onto React, a .NET 10 API and
-      PostgreSQL, one screen at a time, while the old system stays in use. I lead the
-      rewrite. It is still in progress, so this page covers the decisions made so far and the
+      PostgreSQL, one screen at a time, while the old system stays in use.
+      It is still in progress, so this page covers the decisions made so far and the
       first screens, not a finished product.
     </p>
     <dl class="cs-meta">
@@ -143,7 +143,7 @@
 
 <h2>Moving the data</h2>
 <p>
-  For the database I wrote a .NET 10 console tool that reads the SQL Server schema and
+  For the database, a .NET 10 console tool reads the SQL Server schema and
   bulk-loads each table into PostgreSQL using Npgsql&rsquo;s binary <code>COPY</code>,
   which is far faster than row-by-row inserts. Running it against real data showed what
   the new schema has to cope with: dashes typed in as placeholder values, empty strings
@@ -176,7 +176,7 @@
   <li><b>Next</b><span>Switching the React pages and the API from mock data to live PostgreSQL</span></li>
 </ul>
 
-<h2>What I&rsquo;ve learned so far</h2>
+<h2>Lessons so far</h2>
 <p>
   The hard part of a rewrite like this isn&rsquo;t the new stack. It&rsquo;s knowing
   exactly what the old one does, and keeping the old and new versions in agreement while
@@ -185,7 +185,7 @@
 </p>
 
 <p class="note">
-  This is my current employer&rsquo;s system. Screens, table names, data and code are left
+  This is the current employer&rsquo;s system. Screens, table names, data and code are left
   out, and there is no public repository for it.
 </p>
 

@@ -44,8 +44,8 @@
     <h1>Purchase365: internal procurement store</h1>
     <p class="lede">
       An internal ordering site where staff request work supplies such as gloves, protective
-      clothing and consumables, with every order going through approval. I moved it to .NET 6 and
-      supported it in production for two and a half years.
+      clothing and consumables, with every order going through approval. Moved to .NET 6, then
+      supported in production for two and a half years.
     </p>
     <dl class="cs-meta">
       <div><dt>Role</dt><dd>Lead developer on the modernisation</dd></div>
@@ -59,10 +59,10 @@
 <div class="wrap">
 <article class="cs-body">
 
-<h2>My part</h2>
+<h2>Scope</h2>
 <p>
-  Purchase365 already existed and was in use. I moved it to a current .NET stack, then did the
-  feature work and production support that followed. 56 of the 64 commits in that period are mine.
+  Purchase365 already existed and was in use. The work was moving it to a current .NET stack, then
+  the feature work and production support that followed: 56 of the 64 commits in that period.
 </p>
 
 <h2>What the system does</h2>
@@ -72,7 +72,7 @@
   acts on it. Order volumes are high because this is how staff get their day-to-day supplies.
 </p>
 
-<h2>What I worked on</h2>
+<h2>The work</h2>
 <h3>Storefront</h3>
 <ul>
   <li>Product listing and detail pages with filtering and paging.</li>
@@ -85,15 +85,15 @@
 <h3>Approval workflow</h3>
 <p>
   Requests go through pre-approvers and approvers, and each request must reach only the right
-  approvers for its site. Much of my work here was fixing approval visibility and role validation,
-  and adding logging so we could tell afterwards why a request was routed where it was.
+  approvers for its site. Most of the work here was fixing approval visibility and role validation,
+  plus logging that shows afterwards why a request was routed where it was.
 </p>
 
 <h3>Notifications</h3>
 <p>
   Emails for approval requests, approval outcomes with the current status attached, and
-  confirmation links after checkout. In 2025 I fixed a bug where the attached document showed the
-  status from before the approval instead of after it.
+  confirmation links after checkout. A 2025 fix stopped the attached document from showing the
+  status before the approval instead of after it.
 </p>
 
 <figure>
@@ -146,10 +146,10 @@
   <li>Configuration moved from <code>ConfigurationManager</code> to <code>Microsoft.Extensions.Configuration</code>.</li>
   <li>Several packages had no .NET 6 version or had changed their API, including the Dataverse client and the Excel library, so they were replaced.</li>
   <li>Token acquisition moved to <code>Azure.Identity</code>.</li>
-  <li>I restructured parts of the code during the move instead of porting it line by line.</li>
+  <li>Parts of the code were restructured during the move instead of ported line by line.</li>
 </ul>
 <p>
-  I don&rsquo;t have reliable before-and-after performance numbers, so I don&rsquo;t quote one. The
+  There are no reliable before-and-after performance numbers, so none is quoted here. The
   result was a supported runtime, current dependencies, and a codebase that can use current .NET
   libraries.
 </p>
@@ -158,8 +158,8 @@
 <p>
   Most of the commits after the migration are support work: expiring SMTP certificates, approval
   cases nobody had planned for, a validation rule that turned out to be wrong, and logging added
-  to answer questions about production behaviour. Because of that, I now log approval and role
-  decisions from the start.
+  to answer questions about production behaviour. Since then, approval and role decisions get
+  logged from the start.
 </p>
 
 <h2>Results</h2>
